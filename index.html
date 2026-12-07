@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0c76b8">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="description" content="MAVO – dela ögonblick och följ det som händer.">
 <title>MAVO</title>
 <style>
 :root{--c-primary:#1d9bf0;--c-primary-d:#0c76b8;--c-accent:#f91880;--link:#0c76b8;--bg:#fff;--surface:#fff;--surface2:#f7f9f9;--text:#0f1419;--muted:#536471;--border:#eff3f4;--hover:rgba(15,20,25,.03);--glass:rgba(255,255,255,.85);--shadow:0 0 15px rgba(101,119,134,.2),0 0 3px 1px rgba(101,119,134,.15);--grad:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);--brand:linear-gradient(135deg,#1d9bf0,#7856ff 55%,#f91880);--s1:4px;--s2:8px;--s3:16px;--s4:24px;--s5:32px;--font:Inter,Roboto,system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -266,6 +268,44 @@ img.media{width:100%;height:auto;max-height:600px;object-fit:contain;border-radi
 @keyframes splashIn{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
 @keyframes splashPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(1.03)}}
 @keyframes splashOut{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(.12)}}
+/* Animationer och förbättringar */
+:root{color-scheme:light dark}
+html{-webkit-tap-highlight-color:transparent}
+a,button,input,textarea,label{touch-action:manipulation}
+@media(pointer:coarse){input,textarea{font-size:16px}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes sheet{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes dropIn{from{opacity:0;transform:scale(.92) translateY(-4px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes badgePop{0%{transform:scale(.4)}60%{transform:scale(1.25)}100%{transform:scale(1)}}
+main.enter{animation:rise .35s cubic-bezier(.2,.8,.2,1)}
+main.enter .post{animation:fadeIn .5s both}
+main.enter .post:nth-of-type(2){animation-delay:.05s}
+main.enter .post:nth-of-type(3){animation-delay:.1s}
+main.enter .post:nth-of-type(4){animation-delay:.15s}
+main.enter .post:nth-of-type(5){animation-delay:.2s}
+main.enter .post:nth-of-type(n+6){animation-delay:.25s}
+.post.new{animation:rise .4s cubic-bezier(.2,.8,.2,1)}
+.post.gone{opacity:0;transform:translateX(24px);transition:opacity .25s,transform .25s}
+.modal-bg{animation:fadeIn .2s}
+.modal{animation:sheet .3s cubic-bezier(.2,.8,.2,1)}
+.menu{transform-origin:top right;animation:dropIn .15s ease-out}
+.sugg{transform-origin:top;animation:dropIn .15s ease-out}
+.story-ov{animation:fadeIn .2s}
+.story-body>*{animation:fadeIn .3s}
+.badge{animation:badgePop .35s}
+.feedtabs .on span::after{animation:grow .25s ease-out}
+img.media{animation:fadeIn .4s}
+#msgs .msg:last-child{animation:rise .25s ease-out}
+.story .ring,.plus,.bottom .fab,.act .ic{transition:transform .15s}
+.story:active .ring{transform:scale(.92)}
+.plus:active{transform:scale(.85)}
+.bottom .fab:active{transform:scale(.9)}
+.act:active .ic{transform:scale(.8)}
+.nav-link,.icon-btn,.chat-item,.notif,.tabs a,.feedtabs button{transition:background .15s,color .15s}
+#toast{transform:translate(-50%,14px);transition:opacity .25s,transform .25s}
+#toast.show{transform:translate(-50%,0)}
 </style>
 </head>
 <body>
@@ -288,7 +328,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const now=()=>Date.now();
-const clean=s=>BAD.reduce((t,w)=>t.replace(new RegExp(w,'gi'),'*'.repeat(w.length)),String(s).trim());
+const clean=s=>BAD.reduce((t,w)=>t.replace(new RegExp('(^|[^\\p{L}\\d])('+w+')(?![\\p{L}\\d])','giu'),(m,a,b)=>a+'*'.repeat(b.length)),String(s).trim());
 const v=(f,n)=>f.elements[n].value;
 const setErr=m=>{const e=$('#err');if(e)e.textContent=m};
 /* Säkerhet: bara riktiga bilder och godkända färger får skrivas ut i sidan */
@@ -381,7 +421,7 @@ async function onUser(u){
 /* ====== NOTISER & MENTIONS ====== */
 const NT={like:'gillade ditt inlägg',comment:'kommenterade ditt inlägg',follow:'började följa dig',mention:'nämnde dig',share:'delade ditt inlägg'};
 const NI={like:['heart','#f91880'],comment:['chat','#1d9bf0'],follow:['user','#7856ff'],mention:['chat','#1d9bf0'],share:['share','#00a870']};
-function notify(type,to,postId){if(to===me.id)return;db.notifs.push({id:uid(),to,type,from:me.id,postId:postId||null,ts:now(),read:false})}
+function notify(type,to,postId){if(to===me.id)return;if((type==='like'||type==='follow')&&db.notifs.some(n=>n.to===to&&n.from===me.id&&n.type===type&&n.postId===(postId||null)))return;db.notifs.push({id:uid(),to,type,from:me.id,postId:postId||null,ts:now(),read:false})}
 const findMention=n=>{n=n.toLowerCase();return db.users.find(x=>x.name.toLowerCase().replace(/\s+/g,'')===n||x.name.split(' ')[0].toLowerCase()===n)};
 function mentions(text,postId){(text.match(/@([\p{L}\d_]+)/gu)||[]).forEach(m=>{const u=findMention(m.slice(1));if(u)notify('mention',u.id,postId)})}
 const linkify=t=>t.replace(/#([\p{L}_][\p{L}\d_]*)/gu,'<a href="#/search?q=%23$1&tab=posts">#$1</a>').replace(/@([\p{L}\d_]+)/gu,(m,n)=>{const u=findMention(n);return u?`<a href="#/profile/${esc(u.id)}">@${n}</a>`:m});
@@ -395,8 +435,9 @@ const trendList=l=>l.map(([t,n])=>`<a class="trend" href="#/search?q=${encodeURI
 /* ====== ROUTER ====== */
 const parse=()=>{const h=location.hash.slice(1)||'/';const[p,q]=h.split('?');return{parts:p.split('/').filter(Boolean),q:new URLSearchParams(q||'')}};
 const go=h=>{if(location.hash==='#'+h)render();else location.hash=h};
+const rerender=()=>{const y=window.scrollY;render();window.scrollTo(0,y)};
 const app=h=>{$('#app').innerHTML=h};
-window.addEventListener('hashchange',render);
+let animNext=true;window.addEventListener('hashchange',()=>{animNext=true;render()});
 const head=(t,back=false,sub='')=>`<div class="pagehead">${back?`<button class="icon-btn" data-a="back" aria-label="Tillbaka">${ico('arrowleft')}</button>`:''}<div><h1>${esc(t)}</h1>${sub?`<p class="muted small">${esc(sub)}</p>`:''}</div></div>`;
 function setupView(){return'<main class="auth solo"><h1 class="logo c wm">MAVO</h1><p class="center">Firebase är inte konfigurerat än.</p><p class="muted small center">Öppna <b>index.html</b> och fyll i <b>FIREBASE_CONFIG</b> högst upp i skriptet.</p></main>'}
 function render(){
@@ -417,7 +458,7 @@ function render(){
   case'post':html=postView(parts[1]);break;
   case'admin':html=adminView();break;
   default:html=shell('<p class="empty muted">Sidan finns inte.</p>','',head('Sidan finns inte',true))}
- app(html);afterRender(pg);window.scrollTo(0,0)}
+ app(html);afterRender(pg);window.scrollTo(0,0);if(animNext){animNext=false;const m=$('#main');if(m){m.classList.add('enter');setTimeout(()=>m.classList.remove('enter'),800)}}}
 function afterRender(pg){
  if(obs){obs.disconnect();obs=null}
  const s=$('#sentinel');
@@ -572,7 +613,7 @@ const FORMS={
   $('#info').innerHTML='<p class="center">Om adressen finns har vi skickat en återställningslänk. Kolla även skräpposten.</p>'},
  async post(f){const text=clean(v(f,'text'));if(!text&&!pending)return setErr('Skriv något eller välj en bild.');if(!rate('post',5,60000))return;
   const p={id:uid(),userId:me.id,text,img:pending||'',ts:now(),priv:f.elements.priv.checked,likes:[]};db.posts.push(p);mentions(text,p.id);save();pending=null;closeModal();
-  if(parse().parts[0]==='feed'&&$('#feed')){const em=$('.empty');if(em)em.remove();$('#feed').insertAdjacentHTML('afterbegin',postHTML(p));feedList.unshift(p);feedPos++}else go('/feed');toast('Inlägget är publicerat.')},
+  if(parse().parts[0]==='feed'&&$('#feed')){const em=$('.empty');if(em)em.remove();$('#feed').insertAdjacentHTML('afterbegin',postHTML(p));const fp=$('#feed .post');if(fp)fp.classList.add('new');feedList.unshift(p);feedPos++}else go('/feed');toast('Inlägget är publicerat.')},
  story(f){const text=clean(v(f,'text')).slice(0,120);if(!text)return setErr('Skriv något eller välj en bild.');if(!rate('story',5,60000))return;
   const bg=BGS.includes(f.elements.bg.value)?f.elements.bg.value:BGS[0];db.stories.push({id:uid(),userId:me.id,text,bg,ts:now()});save();closeModal();render();toast('Story publicerad')},
  comment(f){const id=f.dataset.id,text=clean(v(f,'text'));if(!text||!rate('c',10,60000))return;const p=db.posts.find(x=>x.id===id);if(!p)return;
@@ -591,7 +632,7 @@ const FORMS={
     if(emailChange){await verifyBeforeUpdateEmail(au,email);toast('Vi har skickat en bekräftelselänk till den nya adressen.')}
    }catch(e){return setErr(e.code==='auth/invalid-credential'||e.code==='auth/wrong-password'?'Fel nuvarande lösenord.':authErr(e))}}
   me.name=name;me.bio=bio;if(avatarPending){me.avatar=avatarPending;avatarPending=null}save();toast('Sparat!');go('/profile/'+me.id+'/info')}};
-document.addEventListener('submit',async e=>{const f=e.target.closest('form[data-form]');if(!f)return;e.preventDefault();try{await FORMS[f.dataset.form](f)}catch(err){console.error(err);toast('Något gick fel.')}});
+document.addEventListener('submit',async e=>{const f=e.target.closest('form[data-form]');if(!f)return;e.preventDefault();if(f.dataset.busy)return;f.dataset.busy='1';const btn=$('button:not([type=button])',f);if(btn)btn.disabled=true;try{await FORMS[f.dataset.form](f)}catch(err){console.error(err);toast('Något gick fel.')}finally{delete f.dataset.busy;if(btn&&btn.isConnected)btn.disabled=false}});
 /* ====== KLICK ====== */
 function delPost(id){db.posts=db.posts.filter(p=>p.id!==id);db.comments=db.comments.filter(c=>c.postId!==id);db.notifs=db.notifs.filter(n=>n.postId!==id);db.reports=db.reports.filter(r=>!(r.type==='post'&&r.targetId===id))}
 document.addEventListener('click',e=>{
@@ -613,18 +654,18 @@ document.addEventListener('click',e=>{
   case'menu':{const m=t.nextElementSibling,was=m.hidden;$$('.menu').forEach(x=>x.hidden=true);m.hidden=!was;break}
   case'like':likePost(id);break;
   case'comments':{const s=$('#post-'+id+' .comments');s.hidden=!s.hidden;if(!s.hidden)$('input',s).focus();break}
-  case'share':{const p=db.posts.find(x=>x.id===id),url=location.origin+location.pathname+'#/post/'+id;notify('share',p.userId,id);save();
+  case'share':{const p=db.posts.find(x=>x.id===id),url=location.origin+location.pathname+'#/post/'+id;if(!p)break;notify('share',p.userId,id);save();
    if(navigator.share)navigator.share({title:'MAVO',url}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>toast('Länk kopierad'));break}
   case'report':case'reportc':db.reports.push({id:uid(),type:a==='report'?'post':'comment',targetId:id,by:me.id,ts:now()});save();toast('Tack! Rapporten har skickats till administratörerna.');$$('.menu').forEach(m=>m.hidden=true);break;
-  case'delpost':if(confirm('Ta bort inlägget?')){delPost(id);save();const el=$('#post-'+id);if(el&&parse().parts[0]!=='post')el.remove();else go('/feed')}break;
-  case'follow':{const i=db.follows.findIndex(f=>f.a===me.id&&f.b===id);if(i>=0)db.follows.splice(i,1);else{db.follows.push({a:me.id,b:id});notify('follow',id)}save();render();break}
+  case'delpost':if(confirm('Ta bort inlägget?')){delPost(id);save();const el=$('#post-'+id);if(el&&parse().parts[0]!=='post'){el.classList.add('gone');setTimeout(()=>el.remove(),260)}else go('/feed')}break;
+  case'follow':{const i=db.follows.findIndex(f=>f.a===me.id&&f.b===id);if(i>=0)db.follows.splice(i,1);else{db.follows.push({a:me.id,b:id});notify('follow',id)}save();rerender();break}
   case'startchat':startChat(id);break;
   case'newchat':modal(`<h2>Ny chatt</h2><label class="sr" for="ncq">Sök användare</label><input id="ncq" placeholder="Sök användare…" autocomplete="off"><div id="ncl">${userList('')}</div>`,'Ny chatt');break;
   case'story':openStory(id);break;
   case'addstory':storyModal();break;
   case'storyimg':pickImage(900).then(d=>{if(!d)return;db.stories.push({id:uid(),userId:me.id,img:d,ts:now()});save();closeModal();render();toast('Story publicerad')});break;
-  case'dismiss':db.reports=db.reports.filter(r=>r.id!==id);save();render();break;
-  case'rmreported':{const r=db.reports.find(x=>x.id===id);if(r.type==='post')delPost(r.targetId);else db.comments=db.comments.filter(c=>c.id!==r.targetId);db.reports=db.reports.filter(x=>x.id!==id);save();render();break}}});
+  case'dismiss':db.reports=db.reports.filter(r=>r.id!==id);save();rerender();break;
+  case'rmreported':{const r=db.reports.find(x=>x.id===id);if(r.type==='post')delPost(r.targetId);else db.comments=db.comments.filter(c=>c.id!==r.targetId);db.reports=db.reports.filter(x=>x.id!==id);save();rerender();break}}});
 /* Dubbeltryck på en bild = gilla (som på Instagram) */
 let lastTap={t:0,el:null};
 document.addEventListener('click',e=>{const w=e.target.closest('.mediawrap');if(!w)return;const t=now();
