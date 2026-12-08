@@ -380,6 +380,116 @@ input:focus,textarea:focus{outline:none;border-color:var(--c-primary);box-shadow
 .vbtn:active{transform:translate(-50%,-50%) scale(.92)}
 .vidwrap.loading .vbtn{animation:pulseb 1s ease-in-out infinite}
 @keyframes pulseb{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.7}50%{transform:translate(-50%,-50%) scale(1.15);opacity:1}}
+/* ===== Instagram-stil ===== */
+:root{--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--c-primary:#0095f6;--c-primary-d:#0095f6;--c-accent:#ed4956;--link:#00376b;--text:#262626;--muted:#737373;--border:#dbdbdb;--surface2:#fafafa;--btn2:#efefef;--hover:rgba(0,0,0,.04);--glass:rgba(255,255,255,.96)}
+@media(prefers-color-scheme:dark){:root{--link:#e0f1ff;--text:#fafafa;--muted:#a8a8a8;--border:#262626;--surface2:#121212;--btn2:#363636;--hover:rgba(255,255,255,.07);--glass:rgba(0,0,0,.96)}}
+body{font-size:.875rem}
+.btn{border:0;border-radius:8px;background:var(--btn2);min-height:36px;padding:0 16px;font-size:.875rem;font-weight:600;color:var(--text)}
+.btn.sm{min-height:32px;padding:0 12px}
+@media(pointer:coarse){.btn{min-height:40px}.btn.sm{min-height:36px}}
+.btn.primary{background:#0095f6;color:#fff;box-shadow:none}
+.btn.ghost,.btn.dark{background:var(--btn2);color:var(--text);border:0}
+.btn.danger{color:#ed4956}
+.who .btn.dark{background:none;color:#0095f6;padding:0 4px;min-height:auto}
+input,textarea{border-radius:6px;background:var(--surface2);font-size:.875rem}
+.name{font-weight:600}
+.top{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;height:calc(48px + env(safe-area-inset-top))}
+.top .icon-btn .ic{width:26px;height:26px}
+.top .feedtabs button{height:48px;font-size:.95rem}
+.top .feedtabs span{padding:13px 0}
+.pagehead{top:calc(48px + env(safe-area-inset-top));background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;min-height:44px}
+@media(min-width:768px){.pagehead{top:0}}
+.bottom{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;padding-top:0}
+.bottom a,.bottom button{padding:12px 14px}
+.bottom .ic{width:26px;height:26px}
+.bottom a.on::after{display:none}
+.bottom .fab{background:none;color:var(--text);width:auto;height:auto;border-radius:0;box-shadow:none;padding:12px 14px}
+.bottom .fab .ic{border:2px solid currentColor;border-radius:8px;padding:3px;stroke-width:2.2}
+.bottom .av{width:26px;height:26px}
+.col{border:0}
+@media(min-width:768px){
+ .layout{grid-template-columns:72px minmax(0,630px)}
+ .col{border:0}
+ .side{border-right:1px solid var(--border);background:var(--bg);padding:8px 8px 16px}
+ .nav-link{border-radius:12px}
+ .side .nav-link .ic{width:26px;height:26px}
+}
+@media(min-width:1180px){
+ .layout{grid-template-columns:245px minmax(0,630px) 320px}
+ .layout.mode-messages{grid-template-columns:245px minmax(0,960px)}
+ .side{padding:8px 12px 20px}
+ .nav-link{padding:12px;border-radius:8px;font-size:1rem;width:100%}
+ .right{padding:32px 0 16px 32px}
+}
+.side .logo{padding:12px}
+.compose{display:none!important}
+/* inlägg */
+.post{display:block;max-width:470px;margin:0 auto;padding:0 0 12px;border-bottom:1px solid var(--border)}
+@media(hover:hover){.post:hover{background:none}}
+.ph{padding:10px 12px;gap:10px}
+.pav{display:flex;border-radius:50%;flex:none}
+.pav.pring{padding:2px;background:var(--grad)}
+.pav.pring .av{border:2px solid var(--bg)}
+.pmeta{display:flex;align-items:center;gap:6px;flex:1;min-width:0}
+.pmeta .tm,.pmeta .dot,.pmeta .lock{flex:none;color:var(--muted)}
+.ph .menu-wrap{margin-left:0}
+.ph a.name:hover{text-decoration:none}
+img.media{border-radius:0;margin:0;max-height:80vh}
+.mediawrap,.vidwrap{margin:0;border-radius:0;border-left:0;border-right:0}
+.acts{justify-content:flex-start;gap:2px;max-width:none;margin:0;padding:4px 6px 0}
+.act{min-width:0}
+.act .ic{width:26px;height:26px}
+.act .ib{width:40px;height:40px}
+.likes{margin:2px 0 0;padding:0 12px;font-weight:600}
+.ptext{padding:0 12px;margin:4px 0}
+.viewc{display:block;padding:0 12px;margin:2px 0 4px}
+.link.muted{color:var(--muted)}
+.comments{border-top:0;padding:4px 12px 0;margin-top:0}
+.cform{align-items:center;border-top:1px solid var(--border);padding-top:6px;margin-top:8px}
+.cform input{border:0;background:transparent;border-radius:0;padding:6px 0;box-shadow:none}
+.pubbtn{color:#0095f6;font-weight:600}
+.stories{max-width:470px;margin:0 auto;border-bottom:0;padding:12px 12px 8px}
+.plus{background:#0095f6}
+/* profil */
+.pinfo{padding:16px}
+.pro-top{display:flex;align-items:center;gap:24px}
+.av.xl{width:80px;height:80px;font-size:2rem}
+.pro-side{flex:1;min-width:0}
+.pname{font-size:1.25rem;font-weight:400;margin:0}
+.pstats{margin:8px 0 0;display:flex;justify-content:space-between;gap:12px}
+.pstats>span{display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.25}
+.pstats b{font-size:1rem}
+.pro-bio{margin-top:12px}.pro-bio p{margin:2px 0 0;white-space:pre-wrap;word-break:break-word}
+.pro-act{display:flex;gap:8px;margin-top:12px}.pro-act .btn{flex:1}
+.ptabs{justify-content:center;border-top:1px solid var(--border);border-bottom:0}
+.ptabs a{padding:12px;border-bottom:0;border-top:1px solid transparent;margin-top:-1px;color:var(--muted);display:flex;justify-content:center}
+.ptabs a.on{color:var(--text);border-top-color:var(--text)}
+.ptabs .ic{width:24px;height:24px}
+@media(min-width:768px){.av.xl{width:120px;height:120px;font-size:3rem}.pro-top{gap:48px}}
+.grid3{gap:1px}
+.gtext{position:absolute;inset:0;padding:10px;font-size:.8rem;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;word-break:break-word;color:var(--text)}
+/* meddelanden, notiser, höger kolumn */
+.msg{border-radius:22px;padding:10px 14px}
+.msg.mine{background:linear-gradient(135deg,#3797f0,#7a5cff)}
+.mform input{border-radius:999px;border:1px solid var(--border);background:var(--bg)}
+.chat-list h2{font-size:1.1rem;font-weight:700}
+.nic{display:none}
+.notif{padding:10px 16px;border-bottom:0}
+.notif.unread{background:none;box-shadow:none}
+.notif.unread::after{content:"";width:8px;height:8px;border-radius:50%;background:#0095f6;margin-left:auto;flex:none}
+.panel{background:none;border:0;padding:0;margin:12px 0}
+.panel h3{font-size:.875rem;font-weight:600;color:var(--muted)}
+.searchf input{background:var(--btn2);border-radius:10px}
+.modal{border-radius:12px}
+/* inloggning */
+.auth-hero{display:none!important}
+@media(min-width:900px){.auth{grid-template-columns:1fr}}
+.auth-card{border:1px solid var(--border);border-radius:1px;max-width:350px;padding:30px 40px;box-shadow:none}
+@media(max-width:899px){.auth-card{border:0;padding:24px}}
+.auth-card .wm{background:none;-webkit-text-fill-color:var(--text);color:var(--text);font-style:italic;font-weight:800;font-size:2.6rem}
+.or{text-transform:uppercase;font-weight:600;font-size:.75rem}
+/* kamera: visa hela bilden, inte inzoomad */
+.cam-v{object-fit:contain}
 </style>
 </head>
 <body>
@@ -417,7 +527,7 @@ const splashT0=now();let splashDone=false;
 function hideSplash(){if(splashDone)return;splashDone=true;const s=$('#splash');if(!s)return;setTimeout(()=>{s.classList.add('out');setTimeout(()=>s.remove(),700)},Math.max(0,1600-(now()-splashT0)))}
 setTimeout(hideSplash,8000);
 const hits={};function rate(k,max,ms){const t=now();hits[k]=(hits[k]||[]).filter(x=>t-x<ms);if(hits[k].length>=max){toast('Du gör det för snabbt – vänta en stund.');return false}hits[k].push(t);return true}
-const IC={home:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',search:'<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',mail:'<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>',bell:'<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',user:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',plus:'<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',heart:'<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',chat:'<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',menu:'<line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>',more:'<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',x:'<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',send:'<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>',share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>',logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>',shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',image:'<rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>',arrowleft:'<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>',lock:'<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',play:'<polygon points="5 3 19 12 5 21 5 3"/>',flip:'<polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>',type:'<polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/>',camera:'<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>'};
+const IC={home:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',search:'<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',mail:'<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>',bell:'<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',user:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',plus:'<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',heart:'<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',chat:'<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',menu:'<line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>',more:'<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',x:'<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',send:'<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>',share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>',logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>',shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',image:'<rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>',arrowleft:'<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>',lock:'<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',play:'<polygon points="5 3 19 12 5 21 5 3"/>',flip:'<polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>',type:'<polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/>',camera:'<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',grid:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>',list:'<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>'};
 const ico=n=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
 const COLORS=['#0c76b8','#c2410c','#6d28d9','#047857','#b45309','#a21caf'];
 const hashIdx=id=>[...String(id)].reduce((a,x)=>a+x.charCodeAt(0),0)%COLORS.length;
@@ -529,7 +639,7 @@ function render(){
   case'search':html=searchView(q);break;
   case'messages':html=messagesView(parts[1]);break;
   case'notifications':html=notifView();break;
-  case'profile':html=profileView(parts[1]||me.id,parts[2]||'posts');break;
+  case'profile':html=profileView(parts[1]||me.id,parts[2]||'photos');break;
   case'post':html=postView(parts[1]);break;
   case'admin':html=adminView();break;
   default:html=shell('<p class="empty muted">Sidan finns inte.</p>','',head('Sidan finns inte',true))}
@@ -543,17 +653,17 @@ function afterRender(pg){
 const searchBox=()=>`<form class="searchf" data-form="search" role="search"><span class="sico">${ico('search')}</span><input class="qin" name="q" type="search" placeholder="Sök användare, #taggar, inlägg" aria-label="Sök" autocomplete="off"><div class="sugg" hidden></div></form>`;
 function shell(main,active,headHTML=''){
  const un=unreadNotifs(),um=unreadMsgs(),rp=me.role==='admin'?db.reports.length:0,mid=esc(me.id);
- const items=[['feed','home','Hem'],['explore','search','Utforska'],['messages','mail','Meddelanden','msg',um],['notifications','bell','Notiser','notif',un],['profile/'+me.id,'user','Profil']];
+ const items=[['feed','home','Hem'],['explore','search','Utforska'],['messages','send','Meddelanden','msg',um],['notifications','bell','Notiser','notif',un],['profile/'+me.id,'user','Profil']];
  if(me.role==='admin')items.push(['admin','shield','Admin','rep',rp]);
  const link=([h,i,l,k,n])=>{const on=active===h.split('/')[0];return`<a class="nav-link ${on?'on':''}" href="#/${esc(h)}" ${on?'aria-current="page"':''}>${ico(i)}<span class="lbl">${l}</span>${k?`<b class="badge" data-badge="${k}" ${n?'':'hidden'}>${n}</b>`:''}</a>`};
  const bn=(h,a,inner,label,extra='')=>`<a href="#/${h}" class="${active===a?'on':''}" aria-label="${label}" ${active===a?'aria-current="page"':''}>${inner}${extra}</a>`;
  return`<div class="layout ${active==='messages'?'mode-messages':''}">
  <aside class="side" id="side" aria-label="Sidopanel"><a href="#/feed" class="logo" aria-label="MAVO">${mark()}<span class="lbl wm">MAVO</span></a><nav aria-label="Huvudmeny">${items.map(link).join('')}</nav>
- <button class="btn primary block createbtn" data-a="newpost">${ico('plus')}<span class="lbl">Skapa inlägg</span></button><div class="grow"></div>
+ <button class="nav-link" data-a="newpost">${ico('plus')}<span class="lbl">Skapa</span></button><div class="grow"></div>
  <a class="me-card" href="#/profile/${mid}">${avatar(me,'sm')}<span class="uname"><b class="ellip">${esc(me.name)}</b><span class="muted small ellip">${esc(handle(me))}</span></span></a>
  <button class="nav-link" data-a="logout">${ico('logout')}<span class="lbl">Logga ut</span></button></aside>
  <div class="scrim" data-a="toggle"></div>
- <div class="col"><header class="top"><button class="icon-btn menu-btn" data-a="toggle" aria-label="Öppna meny" aria-expanded="false">${ico('menu')}</button>${active==='feed'?feedHead():''}<a class="icon-btn" href="#/messages" aria-label="Meddelanden">${ico('mail')}<b class="badge dm" data-badge="msg" ${um?'':'hidden'}>${um}</b></a></header>
+ <div class="col"><header class="top"><button class="icon-btn menu-btn" data-a="toggle" aria-label="Öppna meny" aria-expanded="false">${ico('menu')}</button>${active==='feed'?feedHead():''}<a class="icon-btn" href="#/messages" aria-label="Meddelanden">${ico('send')}<b class="badge dm" data-badge="msg" ${um?'':'hidden'}>${um}</b></a></header>
  ${headHTML}<main id="main">${main}</main></div>
  <aside class="right" aria-label="Rekommendationer">${rightPanel()}</aside></div>
  <nav class="bottom" aria-label="Snabbmeny">${bn('feed','feed',ico('home'),'Hem')}${bn('explore','explore',ico('search'),'Utforska')}<button class="fab" data-a="newpost" aria-label="Skapa inlägg">${ico('plus')}</button>${bn('notifications','notifications',ico('heart'),'Notiser',`<b class="badge" data-badge="notif" ${un?'':'hidden'}>${un}</b>`)}${bn('profile/'+mid,'profile',avatar(me),'Profil')}</nav>`}
@@ -584,19 +694,22 @@ function feedView(){
  const body=feedList.length?`<div id="feed">${nextPosts()}</div><p id="sentinel" class="center muted pad">Laddar fler…</p>`:`<div id="feed"></div><div class="empty"><h2>Tomt här</h2><p class="muted">${msg}</p><button class="btn primary" data-a="newtext">Skriv ett inlägg</button></div>`;
  return shell(`${storiesBar()}${composeBox()}${body}`,'feed',feedHead())}
 function postHTML(p,open){
- const u=user(p.userId),cs=db.comments.filter(c=>c.postId===p.id).sort((a,b)=>a.ts-b.ts),liked=p.likes.includes(me.id),own=p.userId===me.id||me.role==='admin',pid=esc(p.id),img=imgSrc(p.img),vid=safeVideo(p.video),uid_=esc(u.id);
- return`<article class="post" id="post-${pid}"><a href="#/profile/${uid_}" aria-label="${esc(u.name)}">${avatar(u)}</a><div class="pbody">
- <header class="ph"><a class="name ellip" href="#/profile/${uid_}">${esc(u.name)}</a><span class="handle ellip">${esc(handle(u))}</span><span class="dot" aria-hidden="true">·</span><a class="tm muted" href="#/post/${pid}">${timeAgo(p.ts)}</a>${p.priv?`<span class="lock" title="Privat" role="img" aria-label="Privat">${ico('lock')}</span>`:''}
+ const u=user(p.userId),cs=db.comments.filter(c=>c.postId===p.id).sort((a,b)=>a.ts-b.ts),liked=p.likes.includes(me.id),own=p.userId===me.id||me.role==='admin',pid=esc(p.id),img=imgSrc(p.img),vid=safeVideo(p.video),uid_=esc(u.id),st=activeStories(u.id).length,nl=p.likes.length;
+ return`<article class="post" id="post-${pid}">
+ <header class="ph"><a class="pav ${st?'pring':''}" href="#/profile/${uid_}" aria-label="${esc(u.name)}">${avatar(u,'sm')}</a><div class="pmeta"><a class="name ellip" href="#/profile/${uid_}">${esc(u.name)}</a><span class="dot" aria-hidden="true">·</span><a class="tm muted" href="#/post/${pid}">${timeAgo(p.ts)}</a>${p.priv?`<span class="lock" title="Privat" role="img" aria-label="Privat">${ico('lock')}</span>`:''}</div>
  <div class="menu-wrap"><button class="icon-btn" data-a="menu" aria-label="Fler val" aria-haspopup="true">${ico('more')}</button><div class="menu" hidden><button data-a="report" data-id="${pid}">Rapportera</button>${own?`<button data-a="delpost" data-id="${pid}">Ta bort</button>`:''}</div></div></header>
- ${p.text?`<p class="ptext">${linkify(esc(p.text))}</p>`:''}${img?`<div class="mediawrap" data-id="${pid}"><img class="media" src="${img}" alt="Bild från ${esc(u.name)}" loading="lazy"></div>`:''}${vid?`<div class="vidwrap" data-vid="${vid}" data-n="${Number(p.vparts)||0}" data-t="${esc(p.vtype||'video/mp4')}">${imgSrc(p.poster)?`<img class="media" src="${imgSrc(p.poster)}" alt="Förhandsvisning av video">`:''}<button class="vbtn" data-a="playvid" aria-label="Spela upp video">${ico('play')}</button></div>`:''}
- <footer class="acts"><button class="act c" data-a="comments" data-id="${pid}" aria-label="Kommentarer"><span class="ib">${ico('chat')}</span><span>${cs.length||''}</span></button><button class="act like ${liked?'liked':''}" data-a="like" data-id="${pid}" aria-pressed="${liked}" aria-label="Gilla"><span class="ib">${ico('heart')}</span><span>${p.likes.length||''}</span></button><button class="act s" data-a="share" data-id="${pid}" aria-label="Dela"><span class="ib">${ico('share')}</span></button></footer>
- <section class="comments" ${open?'':'hidden'}><ul class="clist">${cs.map(c=>`<li>${avatar(user(c.userId),'sm')}<div class="cbody"><a class="name" href="#/profile/${esc(c.userId)}">${esc(user(c.userId).name)}</a> <span class="muted small">${timeAgo(c.ts)}</span><p>${linkify(esc(c.text))}</p><button class="link small" data-a="reportc" data-id="${esc(c.id)}">Rapportera</button></div></li>`).join('')}</ul>
- <form class="cform" data-form="comment" data-id="${pid}"><label class="sr" for="c-${pid}">Skriv en kommentar</label><input id="c-${pid}" name="text" maxlength="300" placeholder="Skriv en kommentar…" autocomplete="off"><button class="btn primary sm">Skicka</button></form></section></div></article>`}
+ ${img?`<div class="mediawrap" data-id="${pid}"><img class="media" src="${img}" alt="Bild från ${esc(u.name)}" loading="lazy"></div>`:''}${vid?`<div class="vidwrap" data-vid="${vid}" data-n="${Number(p.vparts)||0}" data-t="${esc(p.vtype||'video/mp4')}">${imgSrc(p.poster)?`<img class="media" src="${imgSrc(p.poster)}" alt="Förhandsvisning av video">`:''}<button class="vbtn" data-a="playvid" aria-label="Spela upp video">${ico('play')}</button></div>`:''}
+ <footer class="acts"><button class="act like ${liked?'liked':''}" data-a="like" data-id="${pid}" aria-pressed="${liked}" aria-label="Gilla"><span class="ib">${ico('heart')}</span></button><button class="act c" data-a="comments" data-id="${pid}" aria-label="Kommentarer"><span class="ib">${ico('chat')}</span></button><button class="act s" data-a="share" data-id="${pid}" aria-label="Dela"><span class="ib">${ico('send')}</span></button></footer>
+ ${nl?`<p class="likes">${nl} ${nl===1?'gilla-markering':'gilla-markeringar'}</p>`:''}
+ ${p.text?`<p class="ptext"><a class="name" href="#/profile/${uid_}">${esc(u.name)}</a> ${linkify(esc(p.text))}</p>`:''}
+ ${cs.length?`<button class="link viewc muted" data-a="comments" data-id="${pid}">${cs.length===1?'Visa 1 kommentar':'Visa alla '+cs.length+' kommentarer'}</button>`:''}
+ <section class="comments" ${open?'':'hidden'}><ul class="clist">${cs.map(c=>`<li>${avatar(user(c.userId),'sm')}<div class="cbody"><p><a class="name" href="#/profile/${esc(c.userId)}">${esc(user(c.userId).name)}</a> ${linkify(esc(c.text))}</p><span class="muted small">${timeAgo(c.ts)}</span> <button class="link small muted" data-a="reportc" data-id="${esc(c.id)}">Rapportera</button></div></li>`).join('')}</ul>
+ <form class="cform" data-form="comment" data-id="${pid}"><label class="sr" for="c-${pid}">Skriv en kommentar</label><input id="c-${pid}" name="text" maxlength="300" placeholder="Lägg till en kommentar…" autocomplete="off"><button class="link pubbtn">Lägg upp</button></form></section></article>`}
 function replacePost(id,open){const el=$('#post-'+id),p=db.posts.find(x=>x.id===id);if(!el||!p)return;const t=document.createElement('div');t.innerHTML=postHTML(p,open);const nw=t.firstElementChild,ow=$('.vidwrap',el),ov=ow&&ow.querySelector('video');if(ov){const nn=$('.vidwrap',nw),was=!ov.paused;if(nn)nn.replaceWith(ow);el.replaceWith(nw);if(was)ov.play().catch(()=>{})}else el.replaceWith(nw)}
 const isOpen=id=>{const s=$('#post-'+id+' .comments');return!!s&&!s.hidden};
 function likePost(id,onlyAdd){const p=db.posts.find(x=>x.id===id);if(!p)return;const i=p.likes.indexOf(me.id);if(i>=0){if(onlyAdd)return;p.likes.splice(i,1)}else{p.likes.push(me.id);notify('like',p.userId,id)}save();replacePost(id,isOpen(id));const b=$('#post-'+id+' .like');if(b&&p.likes.includes(me.id))b.classList.add('pop')}
 function postView(id){const p=db.posts.find(x=>x.id===id);return shell(p&&(!p.priv||p.userId===me.id)?postHTML(p,true):'<p class="empty muted">Inlägget finns inte.</p>','',head('Inlägg',true))}
-const gridItem=p=>`<a href="#/post/${esc(p.id)}" aria-label="Öppna inlägg"><img src="${imgSrc(p.img)||imgSrc(p.poster)}" alt="Bild från ${esc(user(p.userId).name)}" loading="lazy">${safeVideo(p.video)?`<span class="vplay">${ico('play')}</span>`:''}<span class="ov"><span>${ico('heart')} ${p.likes.length}</span><span>${ico('chat')} ${db.comments.filter(c=>c.postId===p.id).length}</span></span></a>`;
+const gridItem=p=>`<a href="#/post/${esc(p.id)}" aria-label="Öppna inlägg">${(imgSrc(p.img)||imgSrc(p.poster))?`<img src="${imgSrc(p.img)||imgSrc(p.poster)}" alt="Bild från ${esc(user(p.userId).name)}" loading="lazy">`:`<span class="gtext">${esc(p.text)}</span>`}${safeVideo(p.video)?`<span class="vplay">${ico('play')}</span>`:''}<span class="ov"><span>${ico('heart')} ${p.likes.length}</span><span>${ico('chat')} ${db.comments.filter(c=>c.postId===p.id).length}</span></span></a>`;
 function exploreView(){
  const score=p=>p.likes.length+db.comments.filter(c=>c.postId===p.id).length,pub=db.posts.filter(p=>!p.priv);
  const pics=pub.filter(p=>imgSrc(p.img)||imgSrc(p.poster)).sort((a,b)=>score(b)-score(a)).slice(0,18),pop=[...pub].sort((a,b)=>score(b)-score(a)).slice(0,10);
@@ -628,13 +741,13 @@ function profileView(id,tab){
  const isMe=u.id===me.id,eu=esc(u.id),fr=db.follows.filter(f=>f.b===u.id).length,fg=db.follows.filter(f=>f.a===u.id).length,am=db.follows.some(f=>f.a===me.id&&f.b===u.id);
  const posts=db.posts.filter(p=>p.userId===u.id&&(!p.priv||isMe)).sort((a,b)=>b.ts-a.ts),pics=posts.filter(p=>imgSrc(p.img)||imgSrc(p.poster));
  const i=hashIdx(u.id),banner=`linear-gradient(135deg,${COLORS[i]},${COLORS[(i+2)%COLORS.length]})`;
- const act=isMe?`<a class="btn ghost" href="#/profile/${eu}/info">Redigera profil</a>`:`<button class="icon-btn btn ghost" style="padding:0;min-width:40px" data-a="startchat" data-id="${eu}" aria-label="Skicka meddelande">${ico('mail')}</button><button class="btn ${am?'ghost':'dark'}" data-a="follow" data-id="${eu}" aria-pressed="${am}">${am?'Följer':'Följ'}</button>`;
- const tabs=[['posts','Inlägg'],['photos','Media'],['info',isMe?'Inställningar':'Info']].map(([k,l])=>`<a href="#/profile/${eu}/${k}" class="${tab===k?'on':''}" ${tab===k?'aria-current="page"':''}>${l}</a>`).join('');
+ const act=isMe?`<a class="btn ghost" href="#/profile/${eu}/info">Redigera profil</a>`:`<button class="btn" data-a="startchat" data-id="${eu}">Meddelande</button><button class="btn ${am?'':'primary'}" data-a="follow" data-id="${eu}" aria-pressed="${am}">${am?'Följer':'Följ'}</button>`;
+ const tabs=[['photos','grid','Rutnät'],['posts','list','Inlägg'],['info','user',isMe?'Inställningar':'Info']].map(([k,i,l])=>`<a href="#/profile/${eu}/${k}" aria-label="${l}" class="${tab===k?'on':''}" ${tab===k?'aria-current="page"':''}>${ico(i)}</a>`).join('');
  let body='';
  if(tab==='posts')body=posts.map(p=>postHTML(p)).join('')||'<p class="empty muted">Inga inlägg än.</p>';
- else if(tab==='photos')body=pics.length?`<div class="grid3">${pics.map(gridItem).join('')}</div>`:'<p class="empty muted">Inga bilder eller videor än.</p>';
+ else if(tab==='photos')body=posts.length?`<div class="grid3">${posts.map(gridItem).join('')}</div>`:'<p class="empty muted">Inga inlägg än.</p>';
  else body=isMe?settingsForm():`<div class="pad"><p><b>Bio:</b> ${esc(u.bio||'–')}</p><p><b>Medlem sedan:</b> ${u.created?new Date(u.created).toLocaleDateString('sv-SE'):'–'}</p></div>`;
- return shell(`<div class="banner" style="background:${banner}"></div><section class="pinfo"><div class="pavwrap">${avatar(u,'lg')}<div class="row" style="margin:0">${act}</div></div><h2 class="pname">${esc(u.name)}</h2><div class="muted">${esc(handle(u))}</div><p style="margin:8px 0 0;white-space:pre-wrap;word-break:break-word">${esc(u.bio||'')}</p><p class="pstats"><span><b>${fg}</b> <span class="muted">följer</span></span><span><b>${fr}</b> <span class="muted">följare</span></span><span><b>${posts.length}</b> <span class="muted">inlägg</span></span></p></section><div class="tabs">${tabs}</div>${body}`,'profile',head(u.name,true,posts.length+' inlägg'))}
+ return shell(`<section class="pinfo"><div class="pro-top">${avatar(u,'xl')}<div class="pro-side"><h2 class="pname ellip">${esc(handle(u).slice(1)||u.name)}</h2><p class="pstats"><span><b>${posts.length}</b><span class="muted">inlägg</span></span><span><b>${fr}</b><span class="muted">följare</span></span><span><b>${fg}</b><span class="muted">följer</span></span></p></div></div><div class="pro-bio"><b>${esc(u.name)}</b><p>${esc(u.bio||'')}</p></div><div class="pro-act">${act}</div></section><div class="tabs ptabs">${tabs}</div>${body}`,'profile',head(u.name,true,posts.length+' inlägg'))}
 /* ====== MEDDELANDEN ====== */
 function markRead(id){let ch=false;db.messages.forEach(m=>{if(m.chatId===id&&m.from!==me.id&&!m.read){m.read=true;ch=true}});if(ch)save()}
 const msgsHTML=id=>db.messages.filter(m=>m.chatId===id).sort((a,b)=>a.ts-b.ts).map(m=>`<div class="msg ${m.from===me.id?'mine':''}"><p>${esc(m.text)}</p><span class="small muted">${new Date(m.ts).toLocaleTimeString('sv-SE',{hour:'2-digit',minute:'2-digit'})}</span></div>`).join('')||'<p class="muted center">Inga meddelanden än. Säg hej!</p>';
