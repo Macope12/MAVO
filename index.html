@@ -711,6 +711,69 @@ img.media{border-radius:0;margin:0;max-height:80vh}
 .sreply input::placeholder{color:rgba(255,255,255,.75)}
 .sreply .link{color:#fff;font-weight:700}
 .story-ov.paused .bars i.cur::after{animation-play-state:paused}
+/* ===== Ny Instagram-look (flytande meny, stor rubrik) ===== */
+@media(prefers-color-scheme:dark){:root{--bg:#0c1014;--surface:#0c1014;--surface2:#171a1f;--border:#23272e;--btn2:#272b32;--text:#f5f7f9;--muted:#9aa1a9;--hover:rgba(255,255,255,.06);--glass:rgba(12,16,20,.96)}}
+body{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+body.reels-page{padding-bottom:0}
+.top{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:0;padding:env(safe-area-inset-top) 8px 0;height:calc(52px + env(safe-area-inset-top));border-bottom:0;background:var(--bg)}
+.top .icon-btn .ic{width:28px;height:28px}
+.top .icon-btn{justify-self:start}
+.top .hdr-heart{justify-self:end}
+.top .hdr-heart.on .ic{fill:currentColor}
+.rdot{position:absolute;top:8px;right:8px;width:11px;height:11px;border-radius:50%;background:#ff3040;font-size:0;font-style:normal;border:2px solid var(--bg);box-sizing:content-box;margin:-2px -2px 0 0}
+.ftitle{position:relative;justify-self:center}
+.ftbtn{background:none;border:0;color:var(--text);font:inherit;font-weight:700;font-size:1.5rem;display:flex;align-items:center;gap:6px;cursor:pointer;padding:6px 8px;letter-spacing:-.01em}
+.ftbtn .ic{width:20px;height:20px;stroke-width:2.6}
+.ftmenu{left:50%;right:auto;margin-left:-100px;width:200px;top:calc(100% + 4px);transform-origin:top center}
+.ftmenu button{display:flex;align-items:center;justify-content:space-between;font-size:1rem}
+.ftmenu .ic{width:20px;height:20px}
+.pagehead{top:calc(52px + env(safe-area-inset-top))}
+@media(min-width:768px){.pagehead{top:0}body{padding-bottom:0}}
+/* flytande bottenfält */
+.bottom{left:50%;right:auto;transform:translateX(-50%);bottom:calc(10px + env(safe-area-inset-bottom));width:min(340px,calc(100% - 28px));height:64px;padding:6px;border-radius:999px;background:rgba(38,42,49,.74);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);border:1px solid rgba(255,255,255,.09);box-shadow:0 10px 32px rgba(0,0,0,.5);justify-content:space-between;gap:2px}
+.bottom a{flex:1;height:100%;padding:0;display:flex;align-items:center;justify-content:center;border-radius:999px;position:relative;color:var(--text)}
+.bottom a.on{background:rgba(255,255,255,.14)}
+.bottom .ic{width:28px;height:28px}
+.bottom a.on .ic{stroke-width:2.4}
+.bottom .badge{position:absolute;top:6px;right:14px;margin:0}
+@media(prefers-color-scheme:light){.bottom{background:rgba(255,255,255,.8);border-color:rgba(0,0,0,.07);box-shadow:0 10px 32px rgba(0,0,0,.16)}.bottom a.on{background:rgba(0,0,0,.07)}}
+@media(min-width:768px){.bottom{display:none!important}}
+/* stories */
+.stories{gap:12px;padding:6px 10px 14px}
+.story{width:92px;font-size:.875rem}
+.ring{padding:3px;margin-bottom:6px}
+.ring .av{width:84px;height:84px;border:3px solid var(--bg)}
+.ring.none{background:none;padding:3px}
+.plus{width:30px;height:30px;right:4px;top:60px;background:#fff;color:#111;border:3px solid var(--bg)}
+.plus .ic{width:16px;height:16px;stroke-width:3.2}
+/* inlägg */
+.ph{padding:6px 2px 6px 12px;gap:10px}
+.ph .name{font-size:1rem}
+.vfy{width:16px;height:16px;flex:none;margin-left:-2px}
+.fbtn{min-height:34px;border-radius:9px;padding:0 18px;font-size:.95rem;flex:none}
+.ph .icon-btn .ic{width:28px;height:28px}
+.acts{padding:8px 10px 0;gap:0;align-items:center}
+.act .ic{width:28px;height:28px}
+.act .ib{width:34px;height:40px}
+.act .cnt{font-size:1rem;font-weight:500;margin:0 14px 0 -2px;color:var(--text)}
+.act.liked .cnt{color:var(--text)}
+.act.sv .ib{width:40px}
+.ptext{margin-top:6px}
+/* reels */
+.reels{height:calc(100dvh - 52px - env(safe-area-inset-top));overflow-y:auto;scroll-snap-type:y mandatory;background:#000}
+.reel{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;background:#000;overflow:hidden}
+.rvid{position:absolute;inset:0;margin:0;border:0;border-radius:0;display:flex;align-items:center;justify-content:center;min-height:0}
+.rvid img.media,.rvid video{width:100%;height:100%;object-fit:cover;max-height:none}
+.rside{position:absolute;right:8px;bottom:120px;display:flex;flex-direction:column;gap:14px;align-items:center;z-index:2}
+.rside .act{flex-direction:column;color:#fff;gap:0;min-width:48px}
+.rside .act i{font-style:normal;font-size:.8rem;font-weight:600;min-height:1em;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.rside .ic{filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+.rinfo{position:absolute;left:14px;right:80px;bottom:112px;color:#fff;z-index:2;text-shadow:0 1px 4px rgba(0,0,0,.7)}
+.rinfo .name,.rinfo a{color:#fff}
+.rinfo p{margin:4px 0 0}
+@media(min-width:768px){.reels{height:100vh}.reel{max-width:420px;margin:0 auto}}
+.ring.none{box-shadow:none}
+@media(prefers-color-scheme:light){.plus{background:#111;color:#fff}}
 </style>
 </head>
 <body>
@@ -740,6 +803,9 @@ const setErr=m=>{const e=$('#err');if(e)e.textContent=m};
 const imgSrc=s=>typeof s==='string'&&/^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(s)?s:'';
 const safeVideo=s=>typeof s==='string'&&/^[a-z0-9]{6,40}$/i.test(s)?s:'';
 const safeBg=s=>typeof s==='string'&&/^linear-gradient\(\d{1,3}deg,#[0-9a-fA-F]{3,8},#[0-9a-fA-F]{3,8}\)$/.test(s)?s:'';
+const uname=u=>(String(u.name||'').toLowerCase().replace(/\s+/g,'').replace(/[^\p{L}\d_]/gu,''))||String(u.name||'');
+const fmtN=n=>n<1000?String(n):n<10000?(n/1000).toFixed(1).replace('.',',').replace(',0','')+' t':n<1e6?Math.round(n/1000)+' t':(n/1e6).toFixed(1).replace('.',',').replace(',0','')+' mn';
+const VFY='<svg class="vfy" viewBox="0 0 24 24" role="img" aria-label="Verifierad"><path fill="#3897f0" d="M12 1l2.6 2 3.2-.2 1.2 3 2.8 1.6-.6 3.1L22.4 13l-2 2.5-.1 3.2-3.1.8L15 22l-3-1.2L9 22l-2.2-2.5-3.1-.8-.1-3.2-2-2.5 1.4-2.5-.6-3.1 2.8-1.6 1.2-3 3.2.2z"/><path d="M8 12.5l2.7 2.7L16 9.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const handle=u=>'@'+String(u.name||'').toLowerCase().replace(/\s+/g,'').replace(/[^\p{L}\d_]/gu,'');
 function timeAgo(t){const s=(now()-t)/1000;if(s<60)return'nyss';if(s<3600)return Math.floor(s/60)+' min';if(s<86400)return Math.floor(s/3600)+' tim';if(s<604800)return Math.floor(s/86400)+' d';return new Date(t).toLocaleDateString('sv-SE')}
 function timeLong(t){const s=(now()-t)/1000;if(s<60)return'nyss';if(s<3600){const m=Math.floor(s/60);return m+(m===1?' minut sedan':' minuter sedan')}if(s<86400){const h=Math.floor(s/3600);return h+(h===1?' timme sedan':' timmar sedan')}if(s<604800){const d=Math.floor(s/86400);return d+(d===1?' dag sedan':' dagar sedan')}return new Date(t).toLocaleDateString('sv-SE',{day:'numeric',month:'long',year:'numeric'})}
@@ -749,7 +815,7 @@ const splashT0=now();let splashDone=false;
 function hideSplash(){if(splashDone)return;splashDone=true;const s=$('#splash');if(!s)return;setTimeout(()=>{s.classList.add('out');setTimeout(()=>s.remove(),700)},Math.max(0,1600-(now()-splashT0)))}
 setTimeout(hideSplash,8000);
 const hits={};function rate(k,max,ms){const t=now();hits[k]=(hits[k]||[]).filter(x=>t-x<ms);if(hits[k].length>=max){toast('Du gör det för snabbt – vänta en stund.');return false}hits[k].push(t);return true}
-const IC={home:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',search:'<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',mail:'<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>',bell:'<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',user:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',plus:'<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',heart:'<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',chat:'<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',menu:'<line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>',more:'<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',x:'<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',send:'<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>',share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>',logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>',shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',image:'<rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>',arrowleft:'<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>',lock:'<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',play:'<polygon points="5 3 19 12 5 21 5 3"/>',flip:'<polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>',type:'<polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/>',camera:'<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',grid:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>',list:'<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>',edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>',smile:'<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>',filters:'<circle cx="9" cy="9" r="6"/><circle cx="15" cy="9" r="6"/><circle cx="12" cy="15" r="6"/>',sliders:'<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>',trash:'<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>',check:'<polyline points="20 6 9 17 4 12"/>',chev:'<polyline points="9 18 15 12 9 6"/>',chevl:'<polyline points="15 18 9 12 15 6"/>',eye:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>',undo:'<polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/>',storyic:'<circle cx="12" cy="12" r="9" stroke-dasharray="3.5 3"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>',bookmark:'<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>'};
+const IC={home:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',search:'<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',mail:'<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>',bell:'<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',user:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',plus:'<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',heart:'<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',chat:'<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',menu:'<line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>',more:'<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',x:'<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',send:'<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>',share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>',logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>',shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',image:'<rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>',arrowleft:'<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>',lock:'<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',play:'<polygon points="5 3 19 12 5 21 5 3"/>',flip:'<polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>',type:'<polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/>',camera:'<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',grid:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>',list:'<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>',edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>',smile:'<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>',filters:'<circle cx="9" cy="9" r="6"/><circle cx="15" cy="9" r="6"/><circle cx="12" cy="15" r="6"/>',sliders:'<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>',trash:'<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>',check:'<polyline points="20 6 9 17 4 12"/>',chev:'<polyline points="9 18 15 12 9 6"/>',chevl:'<polyline points="15 18 9 12 15 6"/>',eye:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>',undo:'<polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/>',storyic:'<circle cx="12" cy="12" r="9" stroke-dasharray="3.5 3"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>',bookmark:'<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',menu2:'<line x1="3" y1="9" x2="21" y2="9"/><line x1="12" y1="15" x2="21" y2="15"/>',reels:'<rect x="3" y="3" width="18" height="18" rx="5"/><polygon points="10 8 16 12 10 16 10 8"/>',acct:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M6.2 19.3a6.5 6.5 0 0 1 11.6 0"/>',chevd:'<polyline points="6 9 12 15 18 9"/>'};
 const ico=n=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
 const COLORS=['#0c76b8','#c2410c','#6d28d9','#047857','#b45309','#a21caf'];
 const hashIdx=id=>[...String(id)].reduce((a,x)=>a+x.charCodeAt(0),0)%COLORS.length;
@@ -859,6 +925,7 @@ function render(){
  switch(pg){
   case'feed':html=feedView();break;
   case'explore':html=exploreView();break;
+  case'reels':html=reelsView();break;
   case'search':html=searchView(q);break;
   case'messages':html=messagesView(parts[1]);break;
   case'notifications':html=notifView();break;
@@ -867,7 +934,7 @@ function render(){
   case'admin':html=adminView();break;
   default:html=shell('<p class="empty muted">Sidan finns inte.</p>','',head('Sidan finns inte',true))}
  app(html);afterRender(pg);window.scrollTo(0,0);if(animNext){animNext=false;const m=$('#main');if(m){m.classList.add('enter');setTimeout(()=>m.classList.remove('enter'),800)}}}
-function afterRender(pg){
+function afterRender(pg){document.body.classList.toggle('reels-page',pg==='reels');
  if(obs){obs.disconnect();obs=null}
  const s=$('#sentinel');
  if(s){obs=new IntersectionObserver(en=>{if(!en[0].isIntersecting)return;if(feedPos>=feedList.length){s.textContent='Du har sett alla inlägg.';obs.disconnect();return}$('#feed').insertAdjacentHTML('beforeend',nextPosts());obs.unobserve(s);obs.observe(s)},{rootMargin:'200px'});obs.observe(s)}
@@ -876,7 +943,7 @@ function afterRender(pg){
 const searchBox=()=>`<form class="searchf" data-form="search" role="search"><span class="sico">${ico('search')}</span><input class="qin" name="q" type="search" placeholder="Sök användare, #taggar, inlägg" aria-label="Sök" autocomplete="off"><div class="sugg" hidden></div></form>`;
 function shell(main,active,headHTML=''){
  const un=unreadNotifs(),um=unreadMsgs(),rp=me.role==='admin'?db.reports.length:0,mid=esc(me.id);
- const items=[['feed','home','Hem'],['explore','search','Utforska'],['messages','send','Meddelanden','msg',um],['notifications','bell','Notiser','notif',un],['profile/'+me.id,'user','Profil']];
+ const items=[['feed','home','Hem'],['explore','search','Utforska'],['reels','reels','Reels'],['messages','send','Meddelanden','msg',um],['notifications','bell','Notiser','notif',un],['profile/'+me.id,'user','Profil']];
  if(me.role==='admin')items.push(['admin','shield','Admin','rep',rp]);
  const link=([h,i,l,k,n])=>{const on=active===h.split('/')[0];return`<a class="nav-link ${on?'on':''}" href="#/${esc(h)}" ${on?'aria-current="page"':''}>${h.startsWith('profile')?avatar(me,'sm'):ico(i)}<span class="lbl">${l}</span>${k?`<b class="badge" data-badge="${k}" ${n?'':'hidden'}>${n}</b>`:''}</a>`};
  const bn=(h,a,inner,label,extra='')=>`<a href="#/${h}" class="${active===a?'on':''}" aria-label="${label}" ${active===a?'aria-current="page"':''}>${inner}${extra}</a>`;
@@ -886,10 +953,10 @@ function shell(main,active,headHTML=''){
  
  <button class="nav-link" data-a="logout">${ico('logout')}<span class="lbl">Logga ut</span></button></aside>
  <div class="scrim" data-a="toggle"></div>
- <div class="col"><header class="top"><button class="icon-btn" data-a="newstory" aria-label="Kamera">${ico('camera')}</button>${active==='feed'?feedHead():''}<a class="icon-btn" href="#/messages" aria-label="Meddelanden">${ico('send')}<b class="badge dm" data-badge="msg" ${um?'':'hidden'}>${um}</b></a></header>
+ <div class="col"><header class="top"><button class="icon-btn" data-a="newpost" aria-label="Skapa">${ico('plus')}</button>${active==='feed'?feedTitle():'<span></span>'}<a class="icon-btn hdr-heart ${active==='notifications'?'on':''}" href="#/notifications" aria-label="Notiser">${ico('heart')}<i class="rdot" data-badge="notif" ${un?'':'hidden'}>${un}</i></a></header>
  ${headHTML}<main id="main">${main}</main></div>
  <aside class="right" aria-label="Rekommendationer">${rightPanel()}</aside></div>
- <nav class="bottom" aria-label="Snabbmeny">${bn('feed','feed',ico('home'),'Hem')}${bn('explore','explore',ico('search'),'Utforska')}<button class="fab" data-a="newpost" aria-label="Skapa inlägg">${ico('plus')}</button>${bn('notifications','notifications',ico('heart'),'Notiser',`<b class="badge" data-badge="notif" ${un?'':'hidden'}>${un}</b>`)}${bn('profile/'+mid,'profile',avatar(me),'Profil')}</nav>`}
+ <nav class="bottom" aria-label="Snabbmeny">${bn('feed','feed',ico('home'),'Hem')}${bn('reels','reels',ico('reels'),'Reels')}${bn('messages','messages',ico('send'),'Meddelanden',`<b class="badge" data-badge="msg" ${um?'':'hidden'}>${um}</b>`)}${bn('explore','explore',ico('search'),'Utforska')}${bn('profile/'+mid,'profile',ico('acct'),'Profil')}</nav>`}
 function rightPanel(){
  const sug=db.users.filter(u=>u.id!==me.id&&u.role!=='admin'&&!db.follows.some(f=>f.a===me.id&&f.b===u.id)).slice(0,5),nm=u=>esc(handle(u).slice(1));
  return`<div class="who me-row"><a href="#/profile/${esc(me.id)}">${avatar(me)}</a><a class="grow" href="#/profile/${esc(me.id)}"><b class="name ellip">${nm(me)}</b><span class="muted small ellip">${esc(me.name)}</span></a></div>
@@ -910,9 +977,10 @@ function activeStories(id){return db.stories.filter(s=>s.userId===id&&now()-s.ts
 function storiesBar(){
  const mine=activeStories(me.id).length,ids=db.follows.filter(f=>f.a===me.id).map(f=>f.b).filter(id=>activeStories(id).length);
  const tile=id=>{const u=user(id),seen=activeStories(id).every(s=>(me.seen||[]).includes(s.id));return`<button class="story" data-a="story" data-id="${esc(id)}"><span class="ring ${seen?'seen':''}">${avatar(u)}</span><span class="ellip">${esc(u.name.split(' ')[0])}</span></button>`};
- return`<div class="stories" aria-label="Stories"><div style="position:relative;flex:none">${mine?tile(me.id):`<div class="story"><span class="ring seen">${avatar(me)}</span><span class="ellip">Din story</span></div>`}<button class="plus" data-a="addstory" aria-label="Lägg till story">${ico('plus')}</button></div>${ids.map(tile).join('')}</div>`}
+ return`<div class="stories" aria-label="Stories"><div style="position:relative;flex:none">${mine?tile(me.id):`<div class="story"><span class="ring none">${avatar(me)}</span><span class="ellip">Din story</span></div>`}<button class="plus" data-a="addstory" aria-label="Lägg till story">${ico('plus')}</button></div>${ids.map(tile).join('')}</div>`}
 const composeBox=()=>`<div class="compose"><a href="#/profile/${esc(me.id)}" aria-label="Din profil">${avatar(me)}</a><button class="compose-in" data-a="newtext">Vad händer, ${esc(me.name.split(' ')[0])}?</button><button class="icon-btn" data-a="newpost" aria-label="Öppna kameran">${ico('camera')}</button><button class="btn primary sm" data-a="newtext">Skriv</button></div>`;
 const feedHead=()=>`<div class="pagehead tabsonly"><div class="feedtabs" role="tablist" aria-label="Flöde">${[['all','För dig'],['following','Följer']].map(([k,l])=>`<button role="tab" class="${feedTab===k?'on':''}" aria-selected="${feedTab===k}" data-a="feedtab" data-id="${k}"><span>${l}</span></button>`).join('')}</div></div>`;
+const feedTitle=()=>`<div class="ftitle"><button class="ftbtn" data-a="menu" aria-haspopup="true">${feedTab==='all'?'För dig':'Följer'}${ico('chevd')}</button><div class="menu ftmenu" hidden>${[['all','För dig'],['following','Följer']].map(([k,l])=>`<button data-a="feedtab" data-id="${k}">${l}${feedTab===k?ico('check'):''}</button>`).join('')}</div></div>`;
 function nextPosts(){const s=feedList.slice(feedPos,feedPos+10);feedPos+=10;return s.map(p=>postHTML(p)).join('')}
 function feedView(){
  const fol=new Set(db.follows.filter(f=>f.a===me.id).map(f=>f.b));
@@ -923,19 +991,18 @@ function feedView(){
 function postHTML(p,open){
  const u=user(p.userId),cs=db.comments.filter(c=>c.postId===p.id).sort((a,b)=>a.ts-b.ts),liked=p.likes.includes(me.id),saved=(me.saved||[]).includes(p.id),pid=esc(p.id),img=imgSrc(p.img),vid=safeVideo(p.video),uid_=esc(u.id),st=activeStories(u.id).length,nl=p.likes.length,nc=!!p.nocomm;
  return`<article class="post" id="post-${pid}">
- <header class="ph"><a class="pav ${st?'pring':''}" href="#/profile/${uid_}" aria-label="${esc(u.name)}">${avatar(u,'sm')}</a><div class="pmeta"><a class="name ellip" href="#/profile/${uid_}">${esc(u.name)}</a>${p.priv?`<span class="lock" title="Privat" role="img" aria-label="Privat">${ico('lock')}</span>`:''}</div>
- <button class="icon-btn" data-a="pmenu" data-id="${pid}" aria-label="Fler val">${ico('more')}</button></header>
+ <header class="ph"><a class="pav ${st?'pring':''}" href="#/profile/${uid_}" aria-label="${esc(u.name)}">${avatar(u,'sm')}</a><div class="pmeta"><a class="name ellip" href="#/profile/${uid_}">${esc(uname(u))}</a>${u.role==='admin'?VFY:''}${p.priv?`<span class="lock" title="Privat" role="img" aria-label="Privat">${ico('lock')}</span>`:''}</div>
+ ${p.userId!==me.id&&!db.follows.some(f=>f.a===me.id&&f.b===p.userId)?`<button class="btn sm fbtn" data-a="follow" data-id="${uid_}">Följ</button>`:''}<button class="icon-btn" data-a="pmenu" data-id="${pid}" aria-label="Fler val">${ico('menu2')}</button></header>
  ${img?`<div class="mediawrap" data-id="${pid}"><img class="media" src="${img}" alt="Bild från ${esc(u.name)}" loading="lazy"></div>`:''}${vid?`<div class="vidwrap" data-vid="${vid}" data-n="${Number(p.vparts)||0}" data-t="${esc(p.vtype||'video/mp4')}">${imgSrc(p.poster)?`<img class="media" src="${imgSrc(p.poster)}" alt="Förhandsvisning av video">`:''}<button class="vbtn" data-a="playvid" aria-label="Spela upp video">${ico('play')}</button></div>`:''}
- <footer class="acts"><button class="act like ${liked?'liked':''}" data-a="like" data-id="${pid}" aria-pressed="${liked}" aria-label="Gilla"><span class="ib">${ico('heart')}</span></button>${nc?'':`<button class="act c" data-a="comments" data-id="${pid}" aria-label="Kommentarer"><span class="ib">${ico('chat')}</span></button>`}<button class="act s" data-a="share" data-id="${pid}" aria-label="Dela"><span class="ib">${ico('send')}</span></button><button class="act sv ${saved?'saved':''}" data-a="save" data-id="${pid}" aria-pressed="${saved}" aria-label="Spara"><span class="ib">${ico('bookmark')}</span></button></footer>
- ${nl?`<p class="likes">${nl} ${nl===1?'gilla-markering':'gilla-markeringar'}</p>`:''}
- ${p.text?`<p class="ptext"><a class="name" href="#/profile/${uid_}">${esc(u.name)}</a> ${linkify(esc(p.text))}</p>`:''}
+ <footer class="acts"><button class="act like ${liked?'liked':''}" data-a="like" data-id="${pid}" aria-pressed="${liked}" aria-label="Gilla"><span class="ib">${ico('heart')}</span><span class="cnt">${nl?fmtN(nl):''}</span></button>${nc?'':`<button class="act c" data-a="comments" data-id="${pid}" aria-label="Kommentarer"><span class="ib">${ico('chat')}</span><span class="cnt">${cs.length?fmtN(cs.length):''}</span></button>`}<button class="act s" data-a="share" data-id="${pid}" aria-label="Dela"><span class="ib">${ico('send')}</span></button><button class="act sv ${saved?'saved':''}" data-a="save" data-id="${pid}" aria-pressed="${saved}" aria-label="Spara"><span class="ib">${ico('bookmark')}</span></button></footer>
+ ${p.text?`<p class="ptext"><a class="name" href="#/profile/${uid_}">${esc(uname(u))}</a> ${linkify(esc(p.text))}</p>`:''}
  ${cs.length&&!nc?`<button class="link viewc muted" data-a="comments" data-id="${pid}">${cs.length===1?'Visa 1 kommentar':'Visa alla '+cs.length+' kommentarer'}</button>`:''}
  ${nc?'<p class="muted small ptext">Kommentarerna är avstängda.</p>':''}
  <a class="ptime" href="#/post/${pid}">${timeLong(p.ts)}</a>
- ${open&&!nc?`<section class="comments"><ul class="clist">${cs.map(c=>`<li>${avatar(user(c.userId),'sm')}<div class="cbody"><p><a class="name" href="#/profile/${esc(c.userId)}">${esc(user(c.userId).name)}</a> ${linkify(esc(c.text))}</p><span class="muted small">${timeAgo(c.ts)}</span> <button class="link small muted" data-a="reportc" data-id="${esc(c.id)}">Rapportera</button></div></li>`).join('')}</ul>
+ ${open&&!nc?`<section class="comments"><ul class="clist">${cs.map(c=>`<li>${avatar(user(c.userId),'sm')}<div class="cbody"><p><a class="name" href="#/profile/${esc(c.userId)}">${esc(uname(user(c.userId)))}</a> ${linkify(esc(c.text))}</p><span class="muted small">${timeAgo(c.ts)}</span> <button class="link small muted" data-a="reportc" data-id="${esc(c.id)}">Rapportera</button></div></li>`).join('')}</ul>
  <form class="cform" data-form="comment" data-id="${pid}"><label class="sr" for="c-${pid}">Skriv en kommentar</label><input id="c-${pid}" name="text" maxlength="300" placeholder="Lägg till en kommentar…" autocomplete="off"><button class="link pubbtn">Lägg upp</button></form></section>`:''}</article>`}
 function csheetFill(id,bottom){const p=db.posts.find(x=>x.id===id),l=$('#cs-list');if(!p||!l)return;const u=user(p.userId),cs=db.comments.filter(c=>c.postId===id).sort((a,b)=>a.ts-b.ts);
- const row=(usr,txt,ts,rid)=>`<div class="cs-row">${avatar(usr,'sm')}<div class="cbody"><p><a class="name" href="#/profile/${esc(usr.id)}">${esc(usr.name)}</a> ${linkify(esc(txt))}</p><span class="muted small">${timeAgo(ts)}</span>${rid?` <button class="link small muted" data-a="reportc" data-id="${esc(rid)}">Rapportera</button>`:''}</div></div>`;
+ const row=(usr,txt,ts,rid)=>`<div class="cs-row">${avatar(usr,'sm')}<div class="cbody"><p><a class="name" href="#/profile/${esc(usr.id)}">${esc(uname(usr))}</a> ${linkify(esc(txt))}</p><span class="muted small">${timeAgo(ts)}</span>${rid?` <button class="link small muted" data-a="reportc" data-id="${esc(rid)}">Rapportera</button>`:''}</div></div>`;
  l.innerHTML=(p.text?row(u,p.text,p.ts,null)+'<hr class="cs-hr">':'')+(cs.map(c=>row(user(c.userId),c.text,c.ts,c.id)).join('')||'<p class="muted center cs-empty">Inga kommentarer än.<br>Skriv den första.</p>');
  if(bottom)l.scrollTop=l.scrollHeight}
 function commentsSheet(id){const p=db.posts.find(x=>x.id===id);if(!p)return;
@@ -948,6 +1015,13 @@ const gridItem=p=>`<a href="#/post/${esc(p.id)}" aria-label="Öppna inlägg">${(
 function exploreView(){
  const score=p=>p.likes.length+db.comments.filter(c=>c.postId===p.id).length,tiles=db.posts.filter(p=>!p.priv).sort((a,b)=>score(b)-score(a)).slice(0,60);
  return shell(`<div class="pad xs">${searchBox()}</div>${tiles.length?`<div class="grid3 explore">${tiles.map(gridItem).join('')}</div>`:'<p class="empty muted">Inga inlägg än.</p>'}`,'explore','')}
+function reelsView(){
+ const vids=db.posts.filter(p=>!p.priv&&safeVideo(p.video)).sort((a,b)=>b.ts-a.ts);
+ const body=vids.length?`<div class="reels">${vids.map(p=>{const u=user(p.userId),pid=esc(p.id),liked=p.likes.includes(me.id),cn=db.comments.filter(c=>c.postId===p.id).length;
+  return`<section class="reel" id="reel-${pid}"><div class="vidwrap rvid" data-vid="${safeVideo(p.video)}" data-n="${Number(p.vparts)||0}" data-t="${esc(p.vtype||'video/mp4')}">${imgSrc(p.poster)?`<img class="media" src="${imgSrc(p.poster)}" alt="">`:''}<button class="vbtn" data-a="playvid" aria-label="Spela upp video">${ico('play')}</button></div>
+  <div class="rside"><button class="act like ${liked?'liked':''}" data-a="rlike" data-id="${pid}" aria-label="Gilla"><span class="ib">${ico('heart')}</span><i>${p.likes.length?fmtN(p.likes.length):''}</i></button><button class="act" data-a="comments" data-id="${pid}" aria-label="Kommentarer"><span class="ib">${ico('chat')}</span><i>${cn?fmtN(cn):''}</i></button><button class="act" data-a="share" data-id="${pid}" aria-label="Dela"><span class="ib">${ico('send')}</span></button></div>
+  <div class="rinfo"><a class="name" href="#/profile/${esc(u.id)}">${esc(uname(u))}</a>${p.text?`<p>${linkify(esc(p.text))}</p>`:''}</div></section>`}).join('')}</div>`:`<div class="empty"><h2>Inga reels än</h2><p class="muted">Spela in en kort video med plusset så dyker den upp här.</p><button class="btn primary" data-a="newpost">Spela in</button></div>`;
+ return shell(body,'reels','')}
 function searchView(q){
  const s=(q.get('q')||'').trim(),sl=s.toLowerCase().replace(/^#/,''),tab=q.get('tab')||(s.startsWith('#')?'posts':'users'),enc=encodeURIComponent(s);
  const tabs=[['users','Användare'],['posts','Inlägg'],['tags','Taggar']].map(([k,l])=>`<a href="#/search?q=${enc}&tab=${k}" class="${tab===k?'on':''}" ${tab===k?'aria-current="page"':''}>${l}</a>`).join('');
@@ -961,7 +1035,7 @@ function notifView(){
  const all=db.notifs.filter(n=>n.to===me.id).sort((a,b)=>b.ts-a.ts).slice(0,50),fresh=all.filter(n=>!n.read),old=all.filter(n=>n.read);
  const row=n=>{const f=user(n.from),p=n.postId?db.posts.find(x=>x.id===n.postId):null,th=p&&(imgSrc(p.img)||imgSrc(p.poster)),href=n.postId?'#/post/'+esc(n.postId):'#/profile/'+esc(n.from),am=db.follows.some(x=>x.a===me.id&&x.b===n.from);
   const right=n.type==='follow'?`<button class="btn sm ${am?'':'primary'}" data-a="mfollow" data-id="${esc(n.from)}">${am?'Följer':'Följ tillbaka'}</button>`:th?`<img class="nthumb" src="${th}" alt="">`:'';
-  return`<div class="notif"><a class="nmain" href="${href}">${avatar(f)}<span class="ntxt"><b>${esc(f.name)}</b> ${NT[n.type]||''}. <span class="muted">${timeAgo(n.ts)}</span></span></a>${right}</div>`};
+  return`<div class="notif"><a class="nmain" href="${href}">${avatar(f)}<span class="ntxt"><b>${esc(uname(f))}</b> ${NT[n.type]||''}. <span class="muted">${timeAgo(n.ts)}</span></span></a>${right}</div>`};
  const sec=(t,l)=>l.length?`<h3 class="nsec">${t}</h3>${l.map(row).join('')}`:'';
  const h=sec('Nya',fresh)+sec('Tidigare',old)||'<p class="empty muted">Inga notiser än.</p>';
  all.forEach(n=>n.read=true);save();
@@ -1082,7 +1156,7 @@ document.addEventListener('submit',async e=>{const f=e.target.closest('form[data
 /* ====== KLICK ====== */
 function delPost(id){const dp=db.posts.find(p=>p.id===id);if(dp&&dp.video&&dp.userId===me.id&&!db.stories.some(x=>x.video===dp.video))dropChunks(dp.video,dp.vparts);db.posts=db.posts.filter(p=>p.id!==id);db.comments=db.comments.filter(c=>c.postId!==id);db.notifs=db.notifs.filter(n=>n.postId!==id);db.reports=db.reports.filter(r=>!(r.type==='post'&&r.targetId===id))}
 document.addEventListener('click',e=>{
- if(!e.target.closest('.menu-wrap'))$$('.menu').forEach(m=>m.hidden=true);
+ if(!e.target.closest('.menu-wrap,.ftitle'))$$('.menu').forEach(m=>m.hidden=true);
  $$('.sugg').forEach(s=>{if(!s.closest('.searchf').contains(e.target))s.hidden=true});
  if(e.target.classList.contains('modal-bg'))closeModal();
  const t=e.target.closest('[data-a]');if(!t)return;
@@ -1095,6 +1169,7 @@ document.addEventListener('click',e=>{
   case'google':googleLogin();break;
   case'newpost':openCamera();break;
   case'newtext':postModal();break;
+  case'rlike':{likePost(id);const p=db.posts.find(x=>x.id===id),ri=$('i',t);t.classList.toggle('liked',!!p&&p.likes.includes(me.id));if(ri&&p)ri.textContent=p.likes.length?fmtN(p.likes.length):'';break}
   case'newstory':openCamera('story');break;
   case'avatarnow':pickImage(256).then(d=>{if(d){me.avatar=d;save();toast('Profilbilden är uppdaterad');rerender()}});break;
   case'shareprofile':{const url=location.origin+location.pathname+'#/profile/'+id;if(navigator.share)navigator.share({title:'MAVO',url}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>toast('Länk kopierad'),()=>toast('Kunde inte kopiera länken'));break}
