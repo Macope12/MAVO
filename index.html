@@ -714,7 +714,6 @@ img.media{border-radius:0;margin:0;max-height:80vh}
 /* ===== Ny Instagram-look (flytande meny, stor rubrik) ===== */
 @media(prefers-color-scheme:dark){:root{--bg:#0c1014;--surface:#0c1014;--surface2:#171a1f;--border:#23272e;--btn2:#272b32;--text:#f5f7f9;--muted:#9aa1a9;--hover:rgba(255,255,255,.06);--glass:rgba(12,16,20,.96)}}
 body{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
-body.reels-page{padding-bottom:0}
 .top{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:0;padding:env(safe-area-inset-top) 8px 0;height:calc(52px + env(safe-area-inset-top));border-bottom:0;background:var(--bg)}
 .top .icon-btn .ic{width:28px;height:28px}
 .top .icon-btn{justify-self:start}
@@ -759,21 +758,77 @@ body.reels-page{padding-bottom:0}
 .act.liked .cnt{color:var(--text)}
 .act.sv .ib{width:40px}
 .ptext{margin-top:6px}
-/* reels */
-.reels{height:calc(100dvh - 52px - env(safe-area-inset-top));overflow-y:auto;scroll-snap-type:y mandatory;background:#000}
-.reel{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;background:#000;overflow:hidden}
-.rvid{position:absolute;inset:0;margin:0;border:0;border-radius:0;display:flex;align-items:center;justify-content:center;min-height:0}
-.rvid img.media,.rvid video{width:100%;height:100%;object-fit:cover;max-height:none}
-.rside{position:absolute;right:8px;bottom:120px;display:flex;flex-direction:column;gap:14px;align-items:center;z-index:2}
-.rside .act{flex-direction:column;color:#fff;gap:0;min-width:48px}
-.rside .act i{font-style:normal;font-size:.8rem;font-weight:600;min-height:1em;text-shadow:0 1px 3px rgba(0,0,0,.6)}
-.rside .ic{filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
-.rinfo{position:absolute;left:14px;right:80px;bottom:112px;color:#fff;z-index:2;text-shadow:0 1px 4px rgba(0,0,0,.7)}
-.rinfo .name,.rinfo a{color:#fff}
-.rinfo p{margin:4px 0 0}
-@media(min-width:768px){.reels{height:100vh}.reel{max-width:420px;margin:0 auto}}
+
 .ring.none{box-shadow:none}
 @media(prefers-color-scheme:light){.plus{background:#111;color:#fff}}
+/* ===== MAVO-dock ===== */
+.bottom.dk{display:grid;grid-template-columns:repeat(5,1fr);align-items:center;justify-items:stretch;gap:0;padding:6px;height:66px;width:min(360px,calc(100% - 24px));overflow:visible;background:rgba(34,38,45,.7);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);border:1px solid rgba(255,255,255,.1);box-shadow:0 12px 34px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08)}
+.bottom.dk.in{animation:dkin .85s cubic-bezier(.2,1.25,.3,1) both}
+@keyframes dkin{0%{transform:translate(-50%,90px) scale(.92);opacity:0}100%{transform:translate(-50%,0) scale(1);opacity:1}}
+.dk a{position:relative;overflow:hidden;height:54px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0;background:none;color:var(--text);-webkit-tap-highlight-color:transparent;z-index:1}
+.dk a.on{background:none}
+.dk-wrap{display:flex;transition:transform .45s cubic-bezier(.34,1.7,.5,1)}
+.dk a.on .dk-wrap{transform:translateY(-1px) scale(1.06)}
+.dk a:active .dk-wrap{transform:scale(.74);transition-duration:.12s}
+.dk-bub{position:absolute;left:6px;top:6px;width:calc((100% - 12px)/5);height:54px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,.1));box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 6px 16px rgba(0,0,0,.25);transform:translateX(calc(var(--i,0)*100%));transition:transform .65s cubic-bezier(.34,1.5,.5,1),opacity .3s;pointer-events:none}
+.dk.off .dk-bub{opacity:0}
+.dk.go .dk-bub{animation:dkstretch .65s ease}
+@keyframes dkstretch{0%{scale:1 1}35%{scale:1.5 .86}70%{scale:.96 1.06}100%{scale:1 1}}
+.dk[data-on="0"]{--i:0}.dk[data-on="1"]{--i:1}.dk[data-on="3"]{--i:3}.dk[data-on="4"]{--i:4}
+/* ikoner (konturer som fylls vid aktivering) */
+.dk-ic{width:28px;height:28px;display:block;overflow:visible}
+.dk-ic .ol{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.dk-ic .fl{fill:currentColor;opacity:0;transform:scale(.4) rotate(-14deg);transform-origin:12px 12px;transform-box:view-box;transition:opacity .25s,transform .55s cubic-bezier(.34,1.7,.5,1)}
+.dk a.on .dk-ic .fl{opacity:1;transform:none}
+.dk-ic .det{transition:opacity .2s}
+.dk a.on .dk-ic .det{opacity:0}
+.dk.go a.on[data-k=home] .dk-ic{animation:dkhop .6s cubic-bezier(.3,1.4,.5,1)}
+.dk.go a.on[data-k=pulse] .dk-ic{animation:dkbeat .75s ease}
+.dk.go a.on[data-k=msg] .dk-ic{animation:dkfly .65s ease}
+@keyframes dkhop{0%{transform:none}35%{transform:translateY(-7px) scale(1.15)}65%{transform:translateY(1px) scale(.95)}100%{transform:none}}
+@keyframes dkbeat{0%{transform:none}14%{transform:scale(1.24)}28%{transform:scale(.93)}42%{transform:scale(1.15)}70%,100%{transform:none}}
+@keyframes dkfly{0%{transform:none}30%{transform:translate(6px,-6px) rotate(-10deg) scale(1.1)}60%{transform:translate(-1px,1px)}100%{transform:none}}
+/* profil: din bild med färgad ring */
+.dk-avw{position:relative;width:34px;height:34px;border-radius:50%;display:block}
+.dk-avw::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75);opacity:0;transform:scale(.7);transition:opacity .3s,transform .55s cubic-bezier(.34,1.7,.5,1)}
+.dk a.on .dk-avw::before{opacity:1;transform:none}
+.dk-avw .av{position:absolute;top:2px;left:2px;width:calc(100% - 4px);height:calc(100% - 4px);border:0;font-size:.75rem;transition:all .3s}
+.dk a.on .dk-avw .av{top:3px;left:3px;width:calc(100% - 6px);height:calc(100% - 6px);border:2px solid var(--bg)}
+.dk.go a.on[data-k=me] .dk-avw::before{animation:dkspin .85s cubic-bezier(.3,1,.4,1)}
+@keyframes dkspin{from{transform:rotate(-220deg) scale(.6)}to{transform:none}}
+/* skapa-knappen */
+.bottom.dk .dk-orb{position:relative;justify-self:center;width:58px;height:58px;border-radius:50%;border:0;padding:0;cursor:pointer;color:#fff;display:flex;align-items:center;justify-content:center;transform:translateY(-17px);background:linear-gradient(135deg,#1d9bf0,#7856ff 50%,#f91880);background-size:220% 220%;animation:dkflow 7s ease-in-out infinite;box-shadow:0 0 0 5px var(--bg),0 12px 26px rgba(120,86,255,.55);transition:transform .4s cubic-bezier(.34,1.7,.5,1);overflow:hidden;z-index:2;-webkit-tap-highlight-color:transparent}
+.bottom.dk .dk-orb:active{transform:translateY(-17px) scale(.84);transition-duration:.1s}
+.dk-plus{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;transition:transform .45s cubic-bezier(.34,1.7,.5,1)}
+.bottom.dk .dk-orb:active .dk-plus{transform:rotate(90deg) scale(.88)}
+@keyframes dkflow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+/* ringar på vattnet */
+.dk-rip{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:rgba(255,255,255,.5);pointer-events:none;animation:dkrip .6s ease-out forwards}
+@keyframes dkrip{to{transform:scale(12);opacity:0}}
+.badge.bp{animation:badgePop2 .45s}
+@keyframes badgePop2{0%{transform:scale(.3)}55%{transform:scale(1.35)}100%{transform:scale(1)}}
+.dk .badge{top:5px;right:9px}
+@media(prefers-color-scheme:light){
+ .bottom.dk{background:rgba(255,255,255,.78);border-color:rgba(0,0,0,.07);box-shadow:0 12px 34px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.6)}
+ .dk-bub{background:linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.05));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 12px rgba(0,0,0,.1)}
+ .dk-rip{background:rgba(0,0,0,.18)}
+ .bottom.dk .dk-orb .dk-rip{background:rgba(255,255,255,.5)}
+}
+/* ===== Puls ===== */
+.pl-sec{border-bottom:1px solid var(--border);padding:2px 0 8px}
+.pl-h{font-size:1.2rem;font-weight:800;padding:14px 16px 6px;margin:0}
+.trend2{display:block;padding:9px 16px;color:var(--text)}
+.trend2:hover{background:var(--hover);text-decoration:none}
+.trend2 b{display:block;font-size:1.05rem;margin:1px 0}
+.hot{display:flex;gap:12px;padding:12px 16px;color:var(--text);border-top:1px solid var(--border)}
+.hot:hover{background:var(--hover);text-decoration:none}
+.hot .hb{flex:1;min-width:0}
+.hot .ht{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin:3px 0 6px;word-break:break-word}
+.hot .hth{width:76px;height:76px;object-fit:cover;border-radius:10px;flex:none}
+.hstat{display:flex;gap:16px;color:var(--muted);font-size:.8rem}
+.hstat span{display:inline-flex;align-items:center;gap:5px}
+.hstat .ic{width:16px;height:16px}
+.pl-who{padding:6px 16px;margin:4px 0}
 </style>
 </head>
 <body>
@@ -815,7 +870,7 @@ const splashT0=now();let splashDone=false;
 function hideSplash(){if(splashDone)return;splashDone=true;const s=$('#splash');if(!s)return;setTimeout(()=>{s.classList.add('out');setTimeout(()=>s.remove(),700)},Math.max(0,1600-(now()-splashT0)))}
 setTimeout(hideSplash,8000);
 const hits={};function rate(k,max,ms){const t=now();hits[k]=(hits[k]||[]).filter(x=>t-x<ms);if(hits[k].length>=max){toast('Du gör det för snabbt – vänta en stund.');return false}hits[k].push(t);return true}
-const IC={home:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',search:'<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',mail:'<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>',bell:'<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',user:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',plus:'<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',heart:'<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',chat:'<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',menu:'<line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>',more:'<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',x:'<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',send:'<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>',share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>',logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>',shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',image:'<rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>',arrowleft:'<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>',lock:'<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',play:'<polygon points="5 3 19 12 5 21 5 3"/>',flip:'<polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>',type:'<polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/>',camera:'<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',grid:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>',list:'<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>',edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>',smile:'<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>',filters:'<circle cx="9" cy="9" r="6"/><circle cx="15" cy="9" r="6"/><circle cx="12" cy="15" r="6"/>',sliders:'<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>',trash:'<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>',check:'<polyline points="20 6 9 17 4 12"/>',chev:'<polyline points="9 18 15 12 9 6"/>',chevl:'<polyline points="15 18 9 12 15 6"/>',eye:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>',undo:'<polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/>',storyic:'<circle cx="12" cy="12" r="9" stroke-dasharray="3.5 3"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>',bookmark:'<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',menu2:'<line x1="3" y1="9" x2="21" y2="9"/><line x1="12" y1="15" x2="21" y2="15"/>',reels:'<rect x="3" y="3" width="18" height="18" rx="5"/><polygon points="10 8 16 12 10 16 10 8"/>',acct:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M6.2 19.3a6.5 6.5 0 0 1 11.6 0"/>',chevd:'<polyline points="6 9 12 15 18 9"/>'};
+const IC={home:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>',search:'<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',mail:'<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>',bell:'<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',user:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',plus:'<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',heart:'<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',chat:'<path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>',menu:'<line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/>',more:'<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',x:'<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',send:'<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>',share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>',logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>',shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',image:'<rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/>',arrowleft:'<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>',lock:'<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',play:'<polygon points="5 3 19 12 5 21 5 3"/>',flip:'<polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>',type:'<polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/>',camera:'<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',grid:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>',list:'<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>',edit:'<path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>',smile:'<circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/>',filters:'<circle cx="9" cy="9" r="6"/><circle cx="15" cy="9" r="6"/><circle cx="12" cy="15" r="6"/>',sliders:'<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>',trash:'<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>',check:'<polyline points="20 6 9 17 4 12"/>',chev:'<polyline points="9 18 15 12 9 6"/>',chevl:'<polyline points="15 18 9 12 15 6"/>',eye:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>',undo:'<polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/>',storyic:'<circle cx="12" cy="12" r="9" stroke-dasharray="3.5 3"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/>',bookmark:'<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',menu2:'<line x1="3" y1="9" x2="21" y2="9"/><line x1="12" y1="15" x2="21" y2="15"/>',reels:'<rect x="3" y="3" width="18" height="18" rx="5"/><polygon points="10 8 16 12 10 16 10 8"/>',acct:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M6.2 19.3a6.5 6.5 0 0 1 11.6 0"/>',chevd:'<polyline points="6 9 12 15 18 9"/>',pulse:'<polyline points="3 12 7 12 10 5 14 19 17 12 21 12"/>'};
 const ico=n=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
 const COLORS=['#0c76b8','#c2410c','#6d28d9','#047857','#b45309','#a21caf'];
 const hashIdx=id=>[...String(id)].reduce((a,x)=>a+x.charCodeAt(0),0)%COLORS.length;
@@ -924,8 +979,7 @@ function render(){
  let html;
  switch(pg){
   case'feed':html=feedView();break;
-  case'explore':html=exploreView();break;
-  case'reels':html=reelsView();break;
+  case'explore':html=pulseView();break;
   case'search':html=searchView(q);break;
   case'messages':html=messagesView(parts[1]);break;
   case'notifications':html=notifView();break;
@@ -934,16 +988,35 @@ function render(){
   case'admin':html=adminView();break;
   default:html=shell('<p class="empty muted">Sidan finns inte.</p>','',head('Sidan finns inte',true))}
  app(html);afterRender(pg);window.scrollTo(0,0);if(animNext){animNext=false;const m=$('#main');if(m){m.classList.add('enter');setTimeout(()=>m.classList.remove('enter'),800)}}}
-function afterRender(pg){document.body.classList.toggle('reels-page',pg==='reels');
+function afterRender(pg){applyDock();
  if(obs){obs.disconnect();obs=null}
  const s=$('#sentinel');
  if(s){obs=new IntersectionObserver(en=>{if(!en[0].isIntersecting)return;if(feedPos>=feedList.length){s.textContent='Du har sett alla inlägg.';obs.disconnect();return}$('#feed').insertAdjacentHTML('beforeend',nextPosts());obs.unobserve(s);obs.observe(s)},{rootMargin:'200px'});obs.observe(s)}
  if(pg==='messages'){const m=$('#msgs');if(m)m.scrollTop=m.scrollHeight}}
 /* ====== SKAL (navigation) ====== */
 const searchBox=()=>`<form class="searchf" data-form="search" role="search"><span class="sico">${ico('search')}</span><input class="qin" name="q" type="search" placeholder="Sök användare, #taggar, inlägg" aria-label="Sök" autocomplete="off"><div class="sugg" hidden></div></form>`;
+/* ====== MAVO-dock: egen design ====== */
+const DK={
+ home:{shape:'M4 11.3 12 4.2l8 7.1v8.2a1.9 1.9 0 0 1-1.9 1.9H5.9A1.9 1.9 0 0 1 4 19.5z',cut:['M10.1 21.4v-4.5a1.9 1.9 0 0 1 3.8 0v4.5z'],line:[]},
+ pulse:{shape:'M12 3.3a8.7 8.7 0 1 1 0 17.4 8.7 8.7 0 0 1 0-17.4z',cut:[],line:['M6.6 12.5h2.5l1.7-3.9 2.5 6.6 1.6-2.7h2.5']},
+ msg:{shape:'M20.6 3.4 3.8 9.2a.8.8 0 0 0 0 1.5l6.3 2.6 2.6 6.4a.8.8 0 0 0 1.5 0z',cut:[],line:['M10.1 13.3 20.6 3.4']}};
+function dkIcon(id,k){const d=DK[k],cuts=d.cut.map(c=>`<path class="det" d="${c}"/>`).join(''),lines=d.line.map(c=>`<path class="det" d="${c}"/>`).join('');
+ return`<svg class="dk-ic" viewBox="0 0 24 24" aria-hidden="true"><defs><mask id="dkm-${id}"><rect width="24" height="24" fill="#fff"/><g fill="#000" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d.cut.map(c=>`<path d="${c}"/>`).join('')}</g><g fill="none" stroke="#000" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${d.line.map(c=>`<path d="${c}"/>`).join('')}</g></mask></defs><path class="fl" d="${d.shape}" mask="url(#dkm-${id})"/><g class="ol"><path d="${d.shape}"/>${cuts}${lines}</g></svg>`}
+let dockPos,dockVis=false;
+function dockHTML(active,um){
+ const idx={feed:0,explore:1,search:1,messages:3,profile:4}[active],first=dockPos===undefined,fp=first?(idx==null?0:idx):dockPos,fv=first?idx!=null:dockVis;
+ const link=(i,href,k,label,inner,extra='')=>`<a href="${href}" data-i="${i}" data-k="${k}" class="${fv&&fp===i?'on':''}" aria-label="${label}" ${fv&&fp===i?'aria-current="page"':''}><span class="dk-wrap">${inner}</span>${extra}</a>`;
+ return`<nav class="bottom dk ${fv?'':'off'} ${first?'in':''}" aria-label="Snabbmeny" data-on="${fp}" data-to="${idx==null?'':idx}"><span class="dk-bub" aria-hidden="true"></span>${link(0,'#/feed','home','Hem',dkIcon('h','home'))}${link(1,'#/explore','pulse','Puls',dkIcon('r','pulse'))}<button class="dk-orb" data-a="newpost" aria-label="Skapa"><svg class="dk-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>${link(3,'#/messages','msg','Meddelanden',dkIcon('m','msg'),`<b class="badge" data-badge="msg" ${um?'':'hidden'}>${um}</b>`)}${link(4,'#/profile/'+esc(me.id),'me','Profil',`<span class="dk-avw">${avatar(me)}</span>`)}</nav>`}
+function applyDock(){const dk=$('.dk');if(!dk)return;
+ const to=dk.dataset.to===''?null:+dk.dataset.to,fp=dockPos,fv=dockVis,first=fp===undefined;
+ const changed=first?false:(to==null?fv:(to!==fp||!fv));
+ dockPos=to==null?(first?0:fp):to;dockVis=to!=null;
+ const set=()=>{if(!dk.isConnected)return;if(to!=null)dk.dataset.on=to;dk.classList.toggle('off',to==null);$$('a',dk).forEach(a=>{const on=to!=null&&+a.dataset.i===to;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});if(changed){dk.classList.add('go');setTimeout(()=>dk.classList.remove('go'),800)}};
+ if(first||!changed){set();return}
+ requestAnimationFrame(()=>requestAnimationFrame(set))}
 function shell(main,active,headHTML=''){
  const un=unreadNotifs(),um=unreadMsgs(),rp=me.role==='admin'?db.reports.length:0,mid=esc(me.id);
- const items=[['feed','home','Hem'],['explore','search','Utforska'],['reels','reels','Reels'],['messages','send','Meddelanden','msg',um],['notifications','bell','Notiser','notif',un],['profile/'+me.id,'user','Profil']];
+ const items=[['feed','home','Hem'],['explore','pulse','Puls'],['messages','send','Meddelanden','msg',um],['notifications','bell','Notiser','notif',un],['profile/'+me.id,'user','Profil']];
  if(me.role==='admin')items.push(['admin','shield','Admin','rep',rp]);
  const link=([h,i,l,k,n])=>{const on=active===h.split('/')[0];return`<a class="nav-link ${on?'on':''}" href="#/${esc(h)}" ${on?'aria-current="page"':''}>${h.startsWith('profile')?avatar(me,'sm'):ico(i)}<span class="lbl">${l}</span>${k?`<b class="badge" data-badge="${k}" ${n?'':'hidden'}>${n}</b>`:''}</a>`};
  const bn=(h,a,inner,label,extra='')=>`<a href="#/${h}" class="${active===a?'on':''}" aria-label="${label}" ${active===a?'aria-current="page"':''}>${inner}${extra}</a>`;
@@ -953,16 +1026,16 @@ function shell(main,active,headHTML=''){
  
  <button class="nav-link" data-a="logout">${ico('logout')}<span class="lbl">Logga ut</span></button></aside>
  <div class="scrim" data-a="toggle"></div>
- <div class="col"><header class="top"><button class="icon-btn" data-a="newpost" aria-label="Skapa">${ico('plus')}</button>${active==='feed'?feedTitle():'<span></span>'}<a class="icon-btn hdr-heart ${active==='notifications'?'on':''}" href="#/notifications" aria-label="Notiser">${ico('heart')}<i class="rdot" data-badge="notif" ${un?'':'hidden'}>${un}</i></a></header>
+ <div class="col"><header class="top"><button class="icon-btn" data-a="newtext" aria-label="Skriv ett inlägg">${ico('edit')}</button>${active==='feed'?feedTitle():'<span></span>'}<a class="icon-btn hdr-heart ${active==='notifications'?'on':''}" href="#/notifications" aria-label="Notiser">${ico('heart')}<i class="rdot" data-badge="notif" ${un?'':'hidden'}>${un}</i></a></header>
  ${headHTML}<main id="main">${main}</main></div>
  <aside class="right" aria-label="Rekommendationer">${rightPanel()}</aside></div>
- <nav class="bottom" aria-label="Snabbmeny">${bn('feed','feed',ico('home'),'Hem')}${bn('reels','reels',ico('reels'),'Reels')}${bn('messages','messages',ico('send'),'Meddelanden',`<b class="badge" data-badge="msg" ${um?'':'hidden'}>${um}</b>`)}${bn('explore','explore',ico('search'),'Utforska')}${bn('profile/'+mid,'profile',ico('acct'),'Profil')}</nav>`}
+ ${dockHTML(active,um)}`}
 function rightPanel(){
  const sug=db.users.filter(u=>u.id!==me.id&&u.role!=='admin'&&!db.follows.some(f=>f.a===me.id&&f.b===u.id)).slice(0,5),nm=u=>esc(handle(u).slice(1));
  return`<div class="who me-row"><a href="#/profile/${esc(me.id)}">${avatar(me)}</a><a class="grow" href="#/profile/${esc(me.id)}"><b class="name ellip">${nm(me)}</b><span class="muted small ellip">${esc(me.name)}</span></a></div>
  <div class="sug-h"><b class="muted">Förslag för dig</b></div>${sug.map(u=>`<div class="who"><a href="#/profile/${esc(u.id)}">${avatar(u)}</a><a class="grow" href="#/profile/${esc(u.id)}"><b class="name ellip">${nm(u)}</b><span class="muted small ellip">${esc(u.name)}</span></a><button class="btn sm dark" data-a="follow" data-id="${esc(u.id)}">Följ</button></div>`).join('')||'<p class="muted small">Du följer alla!</p>'}
  <p class="muted small rfoot">© ${new Date().getFullYear()} MAVO</p>`}
-function updateBadges(){const c={notif:unreadNotifs(),msg:unreadMsgs()};$$('[data-badge]').forEach(b=>{const n=c[b.dataset.badge];if(n===undefined)return;b.textContent=n;b.hidden=!n})}
+function updateBadges(){const c={notif:unreadNotifs(),msg:unreadMsgs()};$$('[data-badge]').forEach(b=>{const n=c[b.dataset.badge];if(n===undefined)return;const old=b.textContent;b.textContent=n;b.hidden=!n;if(n&&String(old)!==String(n)){b.classList.remove('bp');void b.offsetWidth;b.classList.add('bp')}})}
 /* ====== AUTH ====== */
 function authView(pg){
  const logo=`<img class="logoimg authlogo" alt="MAVO" src="${LOGO_FULL}">`;
@@ -1012,16 +1085,19 @@ const isOpen=id=>!!$('#post-'+id+' .comments');
 function likePost(id,onlyAdd){const p=db.posts.find(x=>x.id===id);if(!p)return;const i=p.likes.indexOf(me.id);if(i>=0){if(onlyAdd)return;p.likes.splice(i,1)}else{p.likes.push(me.id);notify('like',p.userId,id)}save();replacePost(id,isOpen(id));const b=$('#post-'+id+' .like');if(b&&p.likes.includes(me.id))b.classList.add('pop')}
 function postView(id){const p=db.posts.find(x=>x.id===id);return shell(p&&(!p.priv||p.userId===me.id)?postHTML(p,true):'<p class="empty muted">Inlägget finns inte.</p>','',head('Inlägg',true))}
 const gridItem=p=>`<a href="#/post/${esc(p.id)}" aria-label="Öppna inlägg">${(imgSrc(p.img)||imgSrc(p.poster))?`<img src="${imgSrc(p.img)||imgSrc(p.poster)}" alt="Bild från ${esc(user(p.userId).name)}" loading="lazy">`:`<span class="gtext">${esc(p.text)}</span>`}${safeVideo(p.video)?`<span class="vplay">${ico('play')}</span>`:''}<span class="ov"><span>${ico('heart')} ${p.likes.length}</span><span>${ico('chat')} ${db.comments.filter(c=>c.postId===p.id).length}</span></span></a>`;
-function exploreView(){
- const score=p=>p.likes.length+db.comments.filter(c=>c.postId===p.id).length,tiles=db.posts.filter(p=>!p.priv).sort((a,b)=>score(b)-score(a)).slice(0,60);
- return shell(`<div class="pad xs">${searchBox()}</div>${tiles.length?`<div class="grid3 explore">${tiles.map(gridItem).join('')}</div>`:'<p class="empty muted">Inga inlägg än.</p>'}`,'explore','')}
-function reelsView(){
- const vids=db.posts.filter(p=>!p.priv&&safeVideo(p.video)).sort((a,b)=>b.ts-a.ts);
- const body=vids.length?`<div class="reels">${vids.map(p=>{const u=user(p.userId),pid=esc(p.id),liked=p.likes.includes(me.id),cn=db.comments.filter(c=>c.postId===p.id).length;
-  return`<section class="reel" id="reel-${pid}"><div class="vidwrap rvid" data-vid="${safeVideo(p.video)}" data-n="${Number(p.vparts)||0}" data-t="${esc(p.vtype||'video/mp4')}">${imgSrc(p.poster)?`<img class="media" src="${imgSrc(p.poster)}" alt="">`:''}<button class="vbtn" data-a="playvid" aria-label="Spela upp video">${ico('play')}</button></div>
-  <div class="rside"><button class="act like ${liked?'liked':''}" data-a="rlike" data-id="${pid}" aria-label="Gilla"><span class="ib">${ico('heart')}</span><i>${p.likes.length?fmtN(p.likes.length):''}</i></button><button class="act" data-a="comments" data-id="${pid}" aria-label="Kommentarer"><span class="ib">${ico('chat')}</span><i>${cn?fmtN(cn):''}</i></button><button class="act" data-a="share" data-id="${pid}" aria-label="Dela"><span class="ib">${ico('send')}</span></button></div>
-  <div class="rinfo"><a class="name" href="#/profile/${esc(u.id)}">${esc(uname(u))}</a>${p.text?`<p>${linkify(esc(p.text))}</p>`:''}</div></section>`}).join('')}</div>`:`<div class="empty"><h2>Inga reels än</h2><p class="muted">Spela in en kort video med plusset så dyker den upp här.</p><button class="btn primary" data-a="newpost">Spela in</button></div>`;
- return shell(body,'reels','')}
+function pulseView(){
+ const pub=db.posts.filter(p=>!p.priv),cc=p=>db.comments.filter(c=>c.postId===p.id).length,score=p=>p.likes.length+cc(p)*2;
+ const tr=trending(6),trH=tr.length?tr.map(([t,n],i)=>`<a class="trend2" href="#/search?q=${encodeURIComponent(t)}&tab=posts"><span class="muted small">${i+1} · Trendar på MAVO</span><b>${esc(t)}</b><span class="muted small">${n} inlägg</span></a>`).join(''):'<p class="muted pad">Inga trender än. Skriv #taggar i dina inlägg så dyker de upp här.</p>';
+ const hot=[...pub].sort((a,b)=>score(b)-score(a)||b.ts-a.ts).slice(0,5);
+ const hotH=hot.map(p=>{const u=user(p.userId),th=imgSrc(p.img)||imgSrc(p.poster),cn=cc(p);return`<a class="hot" href="#/post/${esc(p.id)}">${avatar(u)}<div class="hb"><div><b>${esc(uname(u))}</b> <span class="muted small">· ${timeAgo(p.ts)}</span></div>${p.text?`<p class="ht">${esc(p.text)}</p>`:''}<div class="hstat"><span>${ico('chat')} ${fmtN(cn)}</span><span>${ico('heart')} ${fmtN(p.likes.length)}</span></div></div>${th?`<img class="hth" src="${th}" alt="" loading="lazy">`:''}</a>`}).join('')||'<p class="muted pad">Inga samtal än.</p>';
+ const pics=pub.filter(p=>imgSrc(p.img)||imgSrc(p.poster)).sort((a,b)=>score(b)-score(a)).slice(0,24);
+ const ppl=db.users.filter(u=>u.id!==me.id&&!db.follows.some(f=>f.a===me.id&&f.b===u.id)).slice(0,5);
+ const pplH=ppl.map(u=>`<div class="who pl-who"><a href="#/profile/${esc(u.id)}">${avatar(u)}</a><a class="grow" href="#/profile/${esc(u.id)}"><b class="name ellip">${esc(uname(u))}</b><span class="muted small ellip">${esc(u.name)}</span></a><button class="btn sm primary" data-a="mfollow" data-id="${esc(u.id)}">Följ</button></div>`).join('');
+ return shell(`<div class="pad xs">${searchBox()}</div>
+ <section class="pl-sec"><h3 class="pl-h">Trendar nu</h3>${trH}</section>
+ <section class="pl-sec"><h3 class="pl-h">Heta samtal</h3>${hotH}</section>
+ ${pics.length?`<section class="pl-sec"><h3 class="pl-h">Bilder för dig</h3><div class="grid3 explore">${pics.map(gridItem).join('')}</div></section>`:''}
+ ${ppl.length?`<section class="pl-sec"><h3 class="pl-h">Personer att följa</h3>${pplH}</section>`:''}`,'explore','')}
 function searchView(q){
  const s=(q.get('q')||'').trim(),sl=s.toLowerCase().replace(/^#/,''),tab=q.get('tab')||(s.startsWith('#')?'posts':'users'),enc=encodeURIComponent(s);
  const tabs=[['users','Användare'],['posts','Inlägg'],['tags','Taggar']].map(([k,l])=>`<a href="#/search?q=${enc}&tab=${k}" class="${tab===k?'on':''}" ${tab===k?'aria-current="page"':''}>${l}</a>`).join('');
@@ -1169,7 +1245,6 @@ document.addEventListener('click',e=>{
   case'google':googleLogin();break;
   case'newpost':openCamera();break;
   case'newtext':postModal();break;
-  case'rlike':{likePost(id);const p=db.posts.find(x=>x.id===id),ri=$('i',t);t.classList.toggle('liked',!!p&&p.likes.includes(me.id));if(ri&&p)ri.textContent=p.likes.length?fmtN(p.likes.length):'';break}
   case'newstory':openCamera('story');break;
   case'avatarnow':pickImage(256).then(d=>{if(d){me.avatar=d;save();toast('Profilbilden är uppdaterad');rerender()}});break;
   case'shareprofile':{const url=location.origin+location.pathname+'#/profile/'+id;if(navigator.share)navigator.share({title:'MAVO',url}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(url).then(()=>toast('Länk kopierad'),()=>toast('Kunde inte kopiera länken'));break}
@@ -1502,6 +1577,8 @@ function drawItem(x,it,W,H){const fs=it.size*W;x.save();x.translate(it.x*W,it.y*
 function edExport(){const e=cam.ed,W=e.W,H=e.H,cv=mkc(W,H),x=cv.getContext('2d');x.drawImage(e.work,0,0);x.drawImage(e.draw,0,0);e.items.forEach(it=>drawItem(x,it,W,H));return jpegFrom(cv,W,H,1280)}
 /* Spela bara en video i taget */
 document.addEventListener('play',e=>{if(e.target.tagName==='VIDEO'&&e.target.closest('.vidwrap'))$$('.vidwrap video').forEach(v=>{if(v!==e.target)v.pause()})},true);
+/* Tryckeffekt i dockan: ringar på vattnet + lätt vibration */
+document.addEventListener('pointerdown',e=>{const a=e.target.closest('.dk a,.dk .bottom.dk .dk-orb');if(!a)return;const r=a.getBoundingClientRect(),sp=document.createElement('span');sp.className='dk-rip';sp.style.left=(e.clientX-r.left)+'px';sp.style.top=(e.clientY-r.top)+'px';a.append(sp);sp.addEventListener('animationend',()=>sp.remove());if(navigator.vibrate)try{navigator.vibrate(8)}catch(_){}});
 /* ====== START ====== */
 if(CONFIGURED){onAuthStateChanged(auth,u=>{onUser(u)})}else{ready=true;render()}
 })();
